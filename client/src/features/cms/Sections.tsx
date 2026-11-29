@@ -1,9 +1,8 @@
-import { motion } from "framer-motion";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "wouter";
 import { ArrowRight, Check, Clock, Mail, MapPin, Phone, Quote, Star } from "lucide-react";
 import { pathForDoc } from "@shared/cms/routes";
 import { readingMinutes } from "@shared/seo/text";
-import TextReveal from "@/components/ui/TextReveal";
 import { cn } from "@/lib/utils";
 import LeadForm from "@/features/leads/LeadForm";
 import RichText from "./RichText";
@@ -15,8 +14,19 @@ type Section = Record<string, any> & { _type: string; _key: string };
 const gridCols: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" };
 
 function Reveal({ children, enabled = true, delay = 0, className }: { children: React.ReactNode; enabled?: boolean; delay?: number; className?: string }) {
+  // Lightweight scroll reveal (CSS + IntersectionObserver) — replaces framer-motion in the first-load bundle.
+  const ref = useRef<HTMLDivElement>(null);
+  const [shown, setShown] = useState(!enabled);
+  useEffect(() => {
+    if (!enabled || shown) return;
+    const node = ref.current;
+    if (!node || typeof IntersectionObserver === "undefined") { setShown(true); return; }
+    const observer = new IntersectionObserver((entries) => { if (entries.some((entry) => entry.isIntersecting)) { setShown(true); observer.disconnect(); } }, { rootMargin: "0px 0px -60px 0px" });
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [enabled, shown]);
   if (!enabled) return <div className={className}>{children}</div>;
-  return <motion.div className={className} initial={{ opacity: 0, y: 18 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ duration: 0.5, delay }}>{children}</motion.div>;
+  return <div ref={ref} className={cn("reveal", shown && "reveal-in", className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>{children}</div>;
 }
 
 function Hero({ section, isFirst }: { section: Section; isFirst: boolean }) {
@@ -27,7 +37,7 @@ function Hero({ section, isFirst }: { section: Section; isFirst: boolean }) {
   const HeadingTag = level as "h1" | "h2";
   const heading = section.heading ?? "";
   const highlight = section.highlight && heading.includes(section.highlight) ? section.highlight : null;
-  const headingContent = highlight ? <>{heading.split(highlight)[0]}<span className="bg-gradient-to-r from-primary to-cyan-300 bg-clip-text text-transparent">{highlight}</span>{heading.split(highlight).slice(1).join(highlight)}</> : centered && isFirst ? <TextReveal text={heading} /> : heading;
+  const headingContent = highlight ? <>{heading.split(highlight)[0]}<span className="bg-gradient-to-r from-primary to-cyan-300 bg-clip-text text-transparent">{highlight}</span>{heading.split(highlight).slice(1).join(highlight)}</> : heading;
   const media = section.video?.autoplay || (section.video && layout !== "split") ? <CmsVideo video={section.video} background className="absolute inset-0 h-full w-full object-cover opacity-35" /> : section.image && layout !== "split" ? <CmsImage image={section.image} priority={isFirst} width={1920} className="absolute inset-0 h-full w-full object-cover opacity-35" /> : null;
   return (
     <section id={section.settings?.anchorId} className={cn("relative flex items-center overflow-hidden px-6", layout === "fullscreen" ? "min-h-[100svh]" : layout === "minimal" ? "pt-36 pb-12" : "min-h-[78svh] pt-32 pb-20")}>

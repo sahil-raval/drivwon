@@ -54,13 +54,15 @@ export function headToHtml(head: HeadData) {
 }
 
 /** Replaces the default head block and the empty #root in index.html. */
-export function injectIntoTemplate(template: string, headHtml: string, bodyHtml: string, settings: any) {
+export function injectIntoTemplate(template: string, headHtml: string, bodyHtml: string, settings: any, route?: { path: string; data: unknown }) {
   let html = template;
   if (html.includes("<!--seo:start-->")) html = html.replace(/<!--seo:start-->[\s\S]*?<!--seo:end-->/, `<!--seo:start-->\n    ${headHtml}\n    <!--seo:end-->`);
   else html = html.replace("</head>", `    ${headHtml}\n  </head>`);
   html = html.replace(/<div id="root">[\s\S]*?<\/div>\s*(?=<script|<\/body>)/, `<div id="root">${bodyHtml}</div>\n    `);
   // Settings are sent with the page so the browser does not need a second request before first paint.
-  const boot = `<script>window.__DRIVWON_SETTINGS__=${safeJson(settings ?? null)};</script>`;
+  // The page's CMS data is sent too, so the app shows the same content at once instead of
+  // replacing the server HTML with a blank loading state while it fetches it again.
+  const boot = `<script>window.__DRIVWON_SETTINGS__=${safeJson(settings ?? null)};${route ? `window.__DRIVWON_ROUTE__=${safeJson(route)};` : ""}</script>`;
   return html.replace("</head>", `    ${boot}\n  </head>`);
 }
 
@@ -92,9 +94,11 @@ export async function renderPage(rawPath: string, template: string): Promise<Seo
   let list: any[] | undefined;
   let categories: any[] | undefined;
   let cmsDown = false;
+  let routeData: unknown;
   if (spec) {
     try {
       const result = await cached(`route:${path}`, () => sanityFetch<any>(spec.query, spec.params));
+      routeData = result;
       if (match.kind === "blogIndex") { doc = result?.page ?? null; list = result?.posts ?? []; categories = result?.categories; }
       else { doc = result ?? null; if (doc?._type === "category" || doc?._type === "author") list = doc.posts; }
     } catch (error) {
@@ -122,7 +126,7 @@ export async function renderPage(rawPath: string, template: string): Promise<Seo
     // A real 404 status stops Google indexing empty "soft 404" pages.
     status: found ? 200 : 404,
     headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": found ? HTML_CACHE : "public, max-age=60", ...(head.noIndex ? { "X-Robots-Tag": "noindex" } : {}), Link: `<${head.canonical}>; rel="canonical"` },
-    body: injectIntoTemplate(template, headToHtml(head), body, settings),
+    body: injectIntoTemplate(template, headToHtml(head), body, settings, routeData !== undefined ? { path, data: routeData } : undefined),
   };
 }
 

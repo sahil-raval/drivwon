@@ -22,3 +22,15 @@
 :root .group:hover .group-hover\:text-primary {
   color: hsl(263 90% 78%);
 }
+
+/* Lightweight animations (replace framer-motion on first load). */
+.reveal { opacity: 0; transform: translateY(18px); transition: opacity .5s ease, transform .5s ease; }
+.reveal-in { opacity: 1; transform: none; }
+@keyframes page-in { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+.animate-page-in { animation: page-in .35s cubic-bezier(.22,1,.36,1) both; }
+@keyframes menu-in { from { opacity: 0; transform: translateY(-20px); } to { opacity: 1; transform: none; } }
+.animate-menu-in { animation: menu-in .25s ease both; }
+@media (prefers-reduced-motion: reduce) {
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .animate-page-in, .animate-menu-in { animation: none; }
+}

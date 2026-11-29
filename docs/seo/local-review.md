@@ -91,3 +91,14 @@ New draft posts in the seed (answer-first, for AEO): `/blog/choose-web-designer-
 - PageSpeed Insights (mobile) on home and one service page
 
 Rollback: revert the branch; Sanity content can stay (the old pages ignore new fields).
+
+## 28 Nov 2026 — speed, analytics, brand
+
+- Removed 8.6 MB autoplay `background.mp3` + Howler UI sounds: home page weight 9.4 MB → 234 KB.
+- GA4 counted every page view twice (GTM's Google tag + site code). Site code now skips `page_view` when `gtmId` is set.
+- Accessibility: brand violet text (#6d28d9, contrast 2.6) → #bb94f9 for text on dark; fixed process-step list markup.
+- New 1200×630 `og-default.jpg`, dark favicons, `site.webmanifest`, 44 KB logo (was 325 KB), square logo for schema.
+- Brand positioning: "Geelong's AI-first digital studio" — Get found / Win customers / Get time back. Home hero, pillars, why-us, process and main CTA rewritten; primary CTA "Get my free growth plan".
+- Empty "Recent projects" block now hidden until real case studies are published.
+- Brand search: Google autocorrects "drivwon" → "driveon". Site is indexed (`site:drivwon.com.au` works). Fix = Google Business Profile, social profiles named Drivwon (add to Site settings → Social links for `sameAs`), directory listings, branded clicks.
+- PageSpeed after deploy: /services/seo-geelong desktop 97 / 97 / 100 / 100. Home mobile returned NO_FCP twice in PSI — recheck.

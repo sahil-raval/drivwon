@@ -11,19 +11,22 @@ export const sanityClient = {
 };
 
 declare global {
-  interface Window { __DRIVWON_SETTINGS__?: any }
+  interface Window { __DRIVWON_SETTINGS__?: any; __DRIVWON_ROUTE__?: { path: string; data: unknown } }
 }
 
 /** Loads the CMS document for a URL path. Results are cached between navigations. */
 export function useCmsRoute(path: string) {
   const match = matchRoute(path);
   const spec = routeQuery(match);
+  const boot = typeof window !== "undefined" && window.__DRIVWON_ROUTE__?.path === path ? window.__DRIVWON_ROUTE__ : undefined;
   const query = useQuery({
     queryKey: ["cms-route", path],
     queryFn: () => (spec ? sanityFetch<any>(spec.query, spec.params) : Promise.resolve(null)),
     enabled: Boolean(spec),
     staleTime: 60_000,
     retry: 1,
+    // Server already sent this page's data: render immediately, no blank loading state.
+    ...(boot ? { initialData: boot.data as any, initialDataUpdatedAt: Date.now() } : {}),
   });
   return { match, data: query.data ?? null, loading: query.isLoading && Boolean(spec), error: query.error };
 }

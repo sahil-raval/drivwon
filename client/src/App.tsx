@@ -4,13 +4,11 @@ import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { Toaster } from "@/components/ui/toaster";
 import { TooltipProvider } from "@/components/ui/tooltip";
-import SmoothScroll from "@/components/ui/SmoothScroll";
-import CustomCursor from "@/components/ui/CustomCursor";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import Analytics from "@/features/analytics/Analytics";
 
-const CmsPage = lazy(() => import("@/features/cms/CmsPage"));
+import CmsPage from "@/features/cms/CmsPage";
 const Home = lazy(() => import("@/pages/home"));
 const About = lazy(() => import("@/pages/about"));
 const Services = lazy(() => import("@/pages/services"));
@@ -77,12 +75,9 @@ function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <TooltipProvider>
-        <SmoothScroll>
-          <CustomCursor />
           <Toaster />
           <Analytics />
           <Router />
-        </SmoothScroll>
       </TooltipProvider>
     </QueryClientProvider>
   );
