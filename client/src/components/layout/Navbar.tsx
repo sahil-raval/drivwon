@@ -1,5 +1,4 @@
 import { Link, useLocation } from "wouter";
-import { motion } from "framer-motion";
 import { ChevronDown, Menu, X } from "lucide-react";
 import { useState, useEffect } from "react";
 import { cn } from "@/lib/utils";
@@ -90,7 +89,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
         </div>
 
         {isOpen && !minimal && (
-          <motion.div initial={{ opacity: 0, y: -20 }} animate={{ opacity: 1, y: 0 }} className="absolute left-0 top-20 flex max-h-[80vh] w-full flex-col gap-1 overflow-y-auto border-b border-white/10 bg-background p-6 md:hidden">
+          <div className="animate-menu-in absolute left-0 top-20 flex max-h-[80vh] w-full flex-col gap-1 overflow-y-auto border-b border-white/10 bg-background p-6 md:hidden">
             {links.map((link) => (
               <div key={link.href}>
                 <Link href={link.href} className={cn("block py-2 font-display text-lg font-medium", active(link.href) ? "text-primary" : "text-white")} onClick={playClick}>{link.label}</Link>
@@ -98,7 +97,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
               </div>
             ))}
             {settings?.headerCta && <CmsLink link={settings.headerCta} className="mt-4 justify-center" />}
-          </motion.div>
+          </div>
         )}
       </nav>
     </>

@@ -1,21 +1,16 @@
-import { motion, AnimatePresence } from "framer-motion";
 import { useLocation } from "wouter";
+
+// The first page is already on screen as server HTML, so it is shown at once (no fade).
+// Later route changes get a short CSS fade. No animation library in the first-load bundle.
+let firstRender = true;
 
 export default function PageTransition({ children }: { children: React.ReactNode }) {
   const [location] = useLocation();
-
+  const animate = !firstRender;
+  firstRender = false;
   return (
-    <AnimatePresence mode="wait">
-      <motion.div
-        key={location}
-        initial={{ opacity: 0, y: 20, filter: "blur(10px)" }}
-        animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-        exit={{ opacity: 0, y: -20, filter: "blur(10px)" }}
-        transition={{ duration: 0.5, ease: [0.22, 1, 0.36, 1] }}
-        className="min-h-screen"
-      >
-        {children}
-      </motion.div>
-    </AnimatePresence>
+    <div key={location} className={animate ? "min-h-screen animate-page-in" : "min-h-screen"}>
+      {children}
+    </div>
   );
 }

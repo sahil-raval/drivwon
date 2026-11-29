@@ -64,7 +64,7 @@ export default function Home() {
               <TextReveal text="Future Proof Digital Experiences" />
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              We are Drivwon. A creative tech agency based in Australia, building the next generation of web and mobile interfaces.
+              Websites, SEO and AI automation that win Geelong businesses more customers — built in-house by developers and AI engineers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/quotation">
@@ -132,7 +132,7 @@ export default function Home() {
                 whileInView={{ opacity: 1, y: 0 }}
                 transition={{ delay: index * 0.1 }}
                 viewport={{ once: true }}
-                className="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2 cursor-none"
+                className="group p-8 rounded-2xl bg-white/5 border border-white/10 hover:border-primary/50 transition-all duration-300 hover:-translate-y-2"
                 onMouseEnter={playHover}
               >
                 <div className="mb-6 p-4 rounded-full bg-white/5 w-fit group-hover:bg-primary/20 transition-colors">

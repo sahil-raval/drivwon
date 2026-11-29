@@ -21,10 +21,10 @@ import {
 
 // ── Stats ──────────────────────────────────────────────────────────────────────
 const stats = [
-  { value: "11", label: "Service Lines", sub: "End-to-end coverage from strategy to launch" },
-  { value: "50+", label: "Projects Delivered", sub: "Across web, mobile, and AI-driven products" },
+  { value: "14", label: "Services", sub: "Websites, SEO, AI search, AI agents and automation" },
   { value: "100%", label: "In-House Build", sub: "No outsourcing — one team, start to finish" },
-  { value: "24/7", label: "Support & Monitoring", sub: "Ongoing care after every launch" },
+  { value: "$0", label: "Lock-in", sub: "Month-to-month plans, fixed written quotes" },
+  { value: "1 day", label: "Reply time", sub: "We reply within one business day" },
 ];
 
 // ── Core Services (all 11 service lines) ────────────────────────────────────────
