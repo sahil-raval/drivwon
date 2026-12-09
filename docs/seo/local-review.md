@@ -102,3 +102,11 @@ Rollback: revert the branch; Sanity content can stay (the old pages ignore new f
 - Empty "Recent projects" block now hidden until real case studies are published.
 - Brand search: Google autocorrects "drivwon" → "driveon". Site is indexed (`site:drivwon.com.au` works). Fix = Google Business Profile, social profiles named Drivwon (add to Site settings → Social links for `sameAs`), directory listings, branded clicks.
 - PageSpeed after deploy: /services/seo-geelong desktop 97 / 97 / 100 / 100. Home mobile returned NO_FCP twice in PSI — recheck.
+
+## 30 Nov 2026 — blank first paint fixed (PR #10)
+
+- Cause of PSI "NO_FCP": React replaced the server HTML with a blank Suspense/loading screen, re-fetched the page from Sanity, then faded it in from opacity 0.
+- Fix: server sends the page's CMS data with the HTML (`window.__DRIVWON_ROUTE__`), CmsPage loads eagerly, no fade on first load, fonts non-blocking, server h1 sized like the app h1.
+- framer-motion, Lenis smooth-scroll and the custom cursor removed from the first-load bundle (CSS animations instead). Main JS 618 KB → 484 KB raw.
+- Removed "50+ projects" / "24/7 support" claims and old copy from fallback pages.
+- Local Lighthouse mobile (compressed): performance 83–89, LCP ~3.0 s, accessibility 100, SEO 100. Re-check live in PageSpeed.
