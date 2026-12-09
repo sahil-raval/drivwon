@@ -4,7 +4,7 @@ const published = `!(_id in path("drafts.**")) && !(_id in path("versions.**"))`
 const REF = `{_type, "slug": slug.current}`;
 export const LINK = `{..., internal->${REF}}`;
 
-const SERVICE_CARD = `_id, _type, title, shortTitle, "slug": slug.current, icon, summary, priceFrom, priceTo, priceUnit, serviceType`;
+const SERVICE_CARD = `_id, _type, title, shortTitle, "slug": slug.current, icon, summary, serviceType`;
 const CASE_CARD = `_id, _type, title, "slug": slug.current, client, industry, clientLocation, summary, mainImage, results, year, websiteUrl, "services": services[]->{title, "slug": slug.current}`;
 const POST_CARD = `_id, _type, title, "slug": slug.current, excerpt, coverImage, publishedAt, updatedAt, "author": author->{name, "slug": slug.current, image}, "categories": categories[]->{title, "slug": slug.current}, "readingChars": length(pt::text(body))`;
 const PERSON = `_id, _type, name, "slug": slug.current, role, image, shortBio, credentials, knowsAbout, alumniOf, sameAs`;
@@ -118,7 +118,7 @@ export function routeQuery(match: RouteMatch): { query: string; params: Record<s
     case "service":
       return {
         query: `*[_type == "service" && slug.current == $slug && ${published}][0]{
-          ${PAGE}, shortTitle, icon, summary, ${FAQS}, serviceType, priceFrom, priceTo, priceUnit, deliverables, turnaround, areaServed,
+          ${PAGE}, shortTitle, icon, summary, ${FAQS}, serviceType, deliverables, turnaround, areaServed,
           "relatedServices": relatedServices[]->{${SERVICE_CARD}},
           "caseStudies": caseStudies[]->{${CASE_CARD}}
         }`,
@@ -158,7 +158,7 @@ export const SITEMAP_QUERY = `*[_type in ["page", "landingPage", "post", "servic
 }`;
 
 export const LLMS_QUERY = `{
-  "settings": *[_type == "siteSettings" && ${published}][0]{siteName, siteUrl, description, longDescription, llmsIntro, email, phone, addressLocality, addressRegion, areaServed, knowsAbout, priceRange},
+  "settings": *[_type == "siteSettings" && ${published}][0]{siteName, siteUrl, description, longDescription, llmsIntro, email, phone, addressLocality, addressRegion, areaServed, knowsAbout},
   "docs": *[_type in ["page", "service", "location", "caseStudy", "post"] && defined(slug.current) && ${published} && (_type != "post" || publishedAt <= now()) && coalesce(seo.noIndex, false) != true && coalesce(seo.includeInLlms, true) == true]
     | order(_type asc, title asc){_type, title, "slug": slug.current, excerpt, summary, "quickAnswer": seo.quickAnswer, "description": seo.metaDescription, "facts": seo.keyFacts, priceFrom, priceTo, priceUnit},
   "faqs": *[_type == "faq" && active == true && ${published}] | order(order asc)[0...40]{question, answer}

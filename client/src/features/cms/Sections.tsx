@@ -109,7 +109,7 @@ function ServiceCards({ list, columns = 3 }: { list: any[]; columns?: number }) 
           <h3 className="font-display text-xl font-bold text-white">{service.shortTitle || service.title}</h3>
           {service.summary && <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{service.summary}</p>}
           <p className="mt-5 flex items-center justify-between text-sm">
-            <span className="text-white/60">{service.priceFrom ? `From $${service.priceFrom.toLocaleString("en-AU")}${service.priceUnit ? ` ${service.priceUnit}` : ""}` : ""}</span>
+            <span />
             <span className="inline-flex items-center gap-1 font-semibold text-primary">Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
           </p>
         </Link>
@@ -343,24 +343,8 @@ function renderSection(section: Section, index: number, context: { firstHeroKey?
         </SectionShell>
       );
     case "pricingSection":
-      return (
-        <SectionShell settings={section.settings}>
-          <SectionIntro section={section} center />
-          <div className={cn("grid gap-6", (section.plans ?? []).length >= 3 ? "lg:grid-cols-3" : "md:grid-cols-2")}>
-            {(section.plans ?? []).map((plan: any) => (
-              <article key={plan._key} className={cn("relative flex flex-col rounded-3xl border p-8", plan.highlighted ? "border-primary bg-primary/10 shadow-xl shadow-primary/10" : "border-white/10 bg-white/[.03]")}>
-                {plan.highlighted && <p className="absolute -top-3 left-8 rounded-full bg-primary px-3 py-1 text-xs font-semibold text-white">Most popular</p>}
-                <h3 className="font-display text-2xl font-bold text-white">{plan.name}</h3>
-                <p className="mt-4"><span className="font-display text-4xl font-bold text-white">{plan.price}</span>{plan.period && <span className="text-muted-foreground"> {plan.period}</span>}</p>
-                {plan.description && <p className="mt-3 text-muted-foreground">{plan.description}</p>}
-                <ul className="mt-6 flex-1 space-y-2.5">{(plan.features ?? []).map((feature: string) => <li key={feature} className="flex gap-2 text-white/85"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{feature}</li>)}</ul>
-                {plan.link && <div className="mt-8"><CmsLink link={{ ...plan.link, style: plan.link.style || (plan.highlighted ? "primary" : "secondary") }} className="w-full justify-center" /></div>}
-              </article>
-            ))}
-          </div>
-          {section.note && <p className="mt-6 text-center text-sm text-muted-foreground">{section.note}</p>}
-        </SectionShell>
-      );
+      // Prices are not shown on the site.
+      return null;
     case "faqSection":
       return <Faq section={section} />;
     case "comparisonSection":

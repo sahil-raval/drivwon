@@ -133,16 +133,9 @@ function howToNodes(sections: any[] | undefined) {
     }));
 }
 
-function offerNodes(sections: any[] | undefined, base: string) {
-  const offers: Record<string, unknown>[] = [];
-  for (const section of sections ?? []) {
-    if (section?._type !== "pricingSection" || section.outputOffers === false || section.settings?.hidden) continue;
-    for (const plan of section.plans ?? []) {
-      if (!plan?.name) continue;
-      offers.push(clean({ "@type": "Offer", name: plan.name, description: plan.description, price: plan.priceNumber, priceCurrency: plan.priceNumber ? "AUD" : undefined, seller: { "@id": `${base}/#organization` } }));
-    }
-  }
-  return offers;
+function offerNodes(_sections: any[] | undefined, _base: string): Record<string, unknown>[] {
+  // Prices are never published, so no Offer nodes.
+  return [];
 }
 
 /** Organization / LocalBusiness node — the core entity for local SEO and GEO. */
@@ -183,7 +176,6 @@ export function organizationNode(settings: any) {
     hasMap: isLocal ? settings?.googleBusinessProfileUrl : undefined,
     areaServed: areaNodes(settings?.areaServed),
     openingHoursSpecification: isLocal ? (settings?.openingHours ?? []).filter((hours: any) => hours?.days?.length && hours.opens && hours.closes).map((hours: any) => ({ "@type": "OpeningHoursSpecification", dayOfWeek: hours.days.map((day: string) => `https://schema.org/${day}`), opens: hours.opens, closes: hours.closes })) : undefined,
-    priceRange: isLocal ? settings?.priceRange : undefined,
     currenciesAccepted: isLocal ? settings?.currencies : undefined,
     paymentAccepted: isLocal ? settings?.paymentAccepted : undefined,
     foundingDate: settings?.foundingDate,
@@ -352,7 +344,6 @@ export function buildHead({ doc, settings, path, fallback, list }: HeadInput): H
         url: `${base}${servicePath}`,
         provider: { "@id": `${base}/#organization` },
         areaServed: areas,
-        offers: service.priceFrom ? clean({ "@type": "Offer", priceCurrency: "AUD", priceSpecification: clean({ "@type": "PriceSpecification", priceCurrency: "AUD", minPrice: service.priceFrom, maxPrice: service.priceTo, unitText: service.priceUnit }), availability: "https://schema.org/InStock" }) : undefined,
         hasOfferCatalog: doc.deliverables?.length && service === doc ? { "@type": "OfferCatalog", name: `${doc.title} — what is included`, itemListElement: doc.deliverables.map((name: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })) } : undefined,
       }));
     }
