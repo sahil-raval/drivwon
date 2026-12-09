@@ -143,8 +143,10 @@ export async function sitemapXml(): Promise<SeoResponse> {
   for (const path of Object.keys(builtInPages)) entries.set(path, { loc: `${base}${path}`, lastmod: today, priority: path === "/" ? 1 : 0.7, images: [] });
   try {
     const docs = await cached("sitemap", () => sanityFetch<any[]>(SITEMAP_QUERY), 300_000);
+    const redirected = new Set(await cached("sitemap-redirects", () => sanityFetch<string[]>(`*[_type == "redirect"].from`), 300_000).catch(() => []) ?? []);
     for (const doc of docs ?? []) {
       const path = pathForDoc(doc);
+      if (redirected.has(path)) { entries.delete(path); continue; }
       const expired = doc.expiresAt && new Date(doc.expiresAt) < new Date();
       const canonicalElsewhere = doc.canonical && doc.canonical.replace(/\/$/, "") !== `${base}${path}`.replace(/\/$/, "");
       if (doc.noIndex || doc.exclude || expired || canonicalElsewhere) { entries.delete(path); continue; }
