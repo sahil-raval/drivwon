@@ -3,8 +3,6 @@ import Footer from "@/components/layout/Footer";
 import { motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useScroll } from "framer-motion";
-import chandraImg from "@/assets/team/chandra.jpeg";
-import sahilImg from "@/assets/team/sahil.jpeg";
 
 
 export default function About() {
