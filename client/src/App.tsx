@@ -2,8 +2,6 @@ import { lazy, Suspense } from "react";
 import { Switch, Route, useLocation } from "wouter";
 import { queryClient } from "./lib/queryClient";
 import { QueryClientProvider } from "@tanstack/react-query";
-import { Toaster } from "@/components/ui/toaster";
-import { TooltipProvider } from "@/components/ui/tooltip";
 import PageTransition from "@/components/ui/PageTransition";
 import ScrollToTop from "@/components/ui/ScrollToTop";
 import Analytics from "@/features/analytics/Analytics";
@@ -23,6 +21,8 @@ const AuthorPage = lazy(() => import("@/features/blog/BlogIndex").then((module) 
 const BlogArticle = lazy(() => import("@/features/blog/BlogArticle"));
 const Workspace = lazy(() => import("@/features/admin/Workspace"));
 const Chatbot = lazy(() => import("@/features/chatbot/Chatbot"));
+// Toasts are only used by the fallback contact/quote pages, so load them on demand.
+const Toaster = lazy(() => import("@/components/ui/toaster").then((module) => ({ default: module.Toaster })));
 
 /**
  * Every public route tries the CMS first. The hand-built pages are only a fallback
@@ -74,11 +74,9 @@ function Router() {
 function App() {
   return (
     <QueryClientProvider client={queryClient}>
-      <TooltipProvider>
-          <Toaster />
-          <Analytics />
-          <Router />
-      </TooltipProvider>
+      <Suspense fallback={null}><Toaster /></Suspense>
+      <Analytics />
+      <Router />
     </QueryClientProvider>
   );
 }
