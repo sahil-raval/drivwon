@@ -39,12 +39,11 @@ function DocExtras({ doc }: { doc: any }) {
   if (doc._type === "service") {
     return (
       <>
-        {(doc.deliverables?.length || doc.priceFrom || doc.turnaround) && (
+        {(doc.deliverables?.length || doc.turnaround) && (
           <SectionShell settings={{ spacing: "normal" }}>
             <div className="grid gap-8 rounded-3xl border border-white/10 bg-white/[.03] p-8 md:grid-cols-[2fr_1fr] md:p-12">
               {doc.deliverables?.length > 0 && <div><h2 className="font-display text-3xl font-bold text-white">What is included</h2><ul className="mt-6 grid gap-3 sm:grid-cols-2">{doc.deliverables.map((item: string) => <li key={item} className="flex gap-3 text-white/85"><Check className="mt-0.5 h-5 w-5 shrink-0 text-primary" aria-hidden />{item}</li>)}</ul></div>}
               <dl className="space-y-5">
-                {doc.priceFrom && <div><dt className="text-sm text-muted-foreground">Price</dt><dd className="font-display text-3xl font-bold text-white">From ${doc.priceFrom.toLocaleString("en-AU")}{doc.priceTo ? `–$${doc.priceTo.toLocaleString("en-AU")}` : ""}</dd>{doc.priceUnit && <dd className="text-sm text-muted-foreground">{doc.priceUnit}, AUD</dd>}</div>}
                 {doc.turnaround && <div><dt className="text-sm text-muted-foreground">Typical timeframe</dt><dd className="text-lg text-white">{doc.turnaround}</dd></div>}
                 <Link href="/quotation" className="inline-flex items-center gap-2 rounded-full bg-primary px-6 py-3 font-semibold text-white" data-track="service_quote_click">Get a quote <ArrowRight className="h-4 w-4" aria-hidden /></Link>
               </dl>

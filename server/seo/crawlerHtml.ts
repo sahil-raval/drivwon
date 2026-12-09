@@ -118,8 +118,7 @@ function sectionHtml(section: any): string {
       inner = `${heading(section)}${(section.testimonialList ?? []).map((item: any) => `<blockquote><p>${esc(item.quote)}</p><footer>${esc(item.name)}${item.company ? `, ${esc(item.company)}` : ""}</footer></blockquote>`).join("")}`;
       break;
     case "pricingSection":
-      inner = `${heading(section)}${intro}<ul>${(section.plans ?? []).map((plan: any) => `<li><h3>${esc(plan.name)} — ${esc(plan.price)} ${esc(plan.period)}</h3><p>${esc(plan.description)}</p><ul>${(plan.features ?? []).map((feature: string) => `<li>${esc(feature)}</li>`).join("")}</ul></li>`).join("")}</ul>${section.note ? `<p>${esc(section.note)}</p>` : ""}`;
-      break;
+      return "";
     case "faqSection":
       inner = `${heading(section)}${intro}${[...(section.items ?? []), ...(section.faqList ?? [])].map((qa: any) => `<h3>${esc(qa.question)}</h3><p>${esc(qa.answer)}</p>`).join("")}`;
       break;

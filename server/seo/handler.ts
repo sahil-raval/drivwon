@@ -188,7 +188,6 @@ export async function llmsTxt(): Promise<SeoResponse> {
     settings?.addressLocality && `Location: ${settings.addressLocality}${settings.addressRegion ? `, ${settings.addressRegion}` : ""}, Australia`,
     settings?.areaServed?.length && `Areas served: ${settings.areaServed.join(", ")}`,
     settings?.knowsAbout?.length && `Expertise: ${settings.knowsAbout.join(", ")}`,
-    settings?.priceRange && `Price range: ${settings.priceRange}`,
     settings?.email && `Email: ${settings.email}`,
     settings?.phone && `Phone: ${settings.phone}`,
     `Website: ${base}`,
@@ -201,7 +200,7 @@ export async function llmsTxt(): Promise<SeoResponse> {
     out.push(`## ${title}`, "");
     for (const doc of docs) {
       const sentence = (text?: string) => (text ? `${text.trim().replace(/[.;:,]$/, "")}.` : "");
-      const summary = [sentence(doc.quickAnswer || doc.description || doc.summary || doc.excerpt), doc.priceFrom ? `From $${doc.priceFrom.toLocaleString("en-AU")}${doc.priceTo ? ` to $${doc.priceTo.toLocaleString("en-AU")}` : ""} AUD${doc.priceUnit ? ` ${doc.priceUnit}` : ""}.` : "", doc.facts?.length ? `Facts: ${doc.facts.join("; ")}.` : ""].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
+      const summary = [sentence(doc.quickAnswer || doc.description || doc.summary || doc.excerpt), doc.facts?.length ? `Facts: ${doc.facts.join("; ")}.` : ""].filter(Boolean).join(" ").replace(/\s+/g, " ").trim();
       out.push(`- [${doc.title}](${base}${pathForDoc(doc)})${summary ? `: ${summary}` : ""}`);
     }
     out.push("");
