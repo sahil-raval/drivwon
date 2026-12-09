@@ -123,7 +123,7 @@ export function ProjectCards({ list }: { list: any[] }) {
     <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
       {list.map((project) => (
         <Link key={project._id} href={pathForDoc(project)} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] transition hover:border-primary/50">
-          {project.mainImage ? <CmsImage image={project.mainImage} width={900} height={560} className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" /> : <div className="aspect-[16/10] bg-gradient-to-br from-primary/30 to-cyan-400/10" />}
+          {project.mainImage ? <CmsImage image={project.mainImage} width={900} height={560} className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" /> : <div className="aspect-[40/21] bg-gradient-to-br from-primary/30 to-cyan-400/10" />}
           <div className="p-6">
             <p className="text-xs uppercase tracking-wider text-primary">{[project.industry, project.clientLocation].filter(Boolean).join(" · ")}</p>
             <h3 className="mt-2 font-display text-xl font-bold text-white">{project.title}</h3>
@@ -142,7 +142,7 @@ export function PostCards({ list }: { list: any[] }) {
       {list.map((post) => (
         <article key={post._id} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] transition hover:border-primary/40">
           <Link href={pathForDoc({ _type: "post", slug: post.slug })} className="block h-full">
-            {post.coverImage ? <CmsImage image={post.coverImage} width={800} height={500} className="aspect-[16/10] w-full object-cover" /> : <div className="aspect-[16/10] bg-gradient-to-br from-primary/40 to-cyan-400/10" />}
+            {post.coverImage ? <CmsImage image={post.coverImage} width={800} height={420} className="aspect-[40/21] w-full object-cover" /> : <div className="aspect-[40/21] bg-gradient-to-br from-primary/40 to-cyan-400/10" />}
             <div className="p-6">
               <div className="mb-3 flex flex-wrap gap-2">{(post.categories ?? []).slice(0, 2).map((category: any) => <span key={category.slug} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">{category.title}</span>)}</div>
               <h3 className="font-display text-xl font-semibold leading-snug text-white">{post.title}</h3>

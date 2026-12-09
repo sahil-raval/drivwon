@@ -48,7 +48,7 @@ export default function BlogIndex() {
           {(data?.categories ?? []).length > 0 && <nav aria-label="Blog categories" className="mb-10 flex flex-wrap gap-2"><Link href="/blog" className="rounded-full bg-primary px-4 py-1.5 text-sm text-white">All</Link>{data.categories.map((category: any) => <Link key={category.slug} href={`/blog/category/${category.slug}`} className="rounded-full border border-white/10 px-4 py-1.5 text-sm text-white/80 hover:border-primary">{category.title}</Link>)}</nav>}
           {featured && (
             <Link href={`/blog/${featured.slug}`} className="mb-12 grid overflow-hidden rounded-3xl border border-white/10 bg-white/[.03] md:grid-cols-2">
-              <CmsImage image={featured.coverImage} width={1000} height={640} priority className="h-full w-full object-cover" />
+              <CmsImage image={featured.coverImage} width={1000} height={525} priority className="aspect-[40/21] w-full self-center object-cover" />
               <div className="p-8 md:p-10"><p className="text-sm font-semibold uppercase tracking-wider text-primary">Featured</p><h2 className="mt-3 font-display text-3xl font-bold text-white">{featured.title}</h2><p className="mt-4 text-muted-foreground">{featured.excerpt}</p></div>
             </Link>
           )}

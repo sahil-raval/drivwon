@@ -88,7 +88,7 @@ export default function BlogArticle() {
             </div>
             {post.reviewedBy?.name && <p className="mt-3 text-sm text-muted-foreground">Reviewed by <Link href={`/authors/${post.reviewedBy.slug}`} className="text-white hover:text-primary">{post.reviewedBy.name}</Link>{post.reviewedBy.role ? `, ${post.reviewedBy.role}` : ""}</p>}
           </header>
-          {post.coverImage && <CmsImage image={post.coverImage} priority width={1600} className="mx-auto mt-10 max-h-[65vh] w-full rounded-3xl object-cover" sizes="(min-width: 1200px) 1150px, 100vw" />}
+          {post.coverImage && <CmsImage image={post.coverImage} priority width={1600} className="mx-auto mt-10 aspect-[40/21] w-full rounded-3xl object-cover" sizes="(min-width: 1200px) 1150px, 100vw" />}
           <div className={showToc ? "mt-12 grid gap-12 lg:grid-cols-[1fr_260px]" : "mt-12"}>
             <div className="mx-auto w-full max-w-3xl">
               {post.seo?.quickAnswer && (
