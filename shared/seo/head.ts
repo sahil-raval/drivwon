@@ -138,7 +138,7 @@ function offerNodes(_sections: any[] | undefined, _base: string): Record<string,
   return [];
 }
 
-/** Organization / LocalBusiness node — the core entity for local SEO and GEO. */
+/** Organization / LocalBusiness node: the core entity for local SEO and GEO. */
 export function organizationNode(settings: any) {
   const base = siteUrlOf(settings);
   const logo = settings?.logoSquare && hasImage(settings.logoSquare) ? settings.logoSquare : settings?.logo;
@@ -344,7 +344,7 @@ export function buildHead({ doc, settings, path, fallback, list }: HeadInput): H
         url: `${base}${servicePath}`,
         provider: { "@id": `${base}/#organization` },
         areaServed: areas,
-        hasOfferCatalog: doc.deliverables?.length && service === doc ? { "@type": "OfferCatalog", name: `${doc.title} — what is included`, itemListElement: doc.deliverables.map((name: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })) } : undefined,
+        hasOfferCatalog: doc.deliverables?.length && service === doc ? { "@type": "OfferCatalog", name: `${doc.title}: what is included`, itemListElement: doc.deliverables.map((name: string) => ({ "@type": "Offer", itemOffered: { "@type": "Service", name } })) } : undefined,
       }));
     }
   }

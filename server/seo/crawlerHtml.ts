@@ -1,6 +1,6 @@
 /**
  * Plain semantic HTML of the CMS content, placed inside #root before React loads.
- * Google, Bing and AI crawlers (GPTBot, ClaudeBot, PerplexityBot — most do NOT run JavaScript)
+ * Google, Bing and AI crawlers (GPTBot, ClaudeBot, PerplexityBot: most do NOT run JavaScript)
  * read this. React replaces it on load. It is the same content users see, so it is not cloaking.
  */
 import { hrefForLink, pathForDoc } from "../../shared/cms/routes.js";
@@ -112,7 +112,7 @@ function sectionHtml(section: any): string {
       inner = `${eyebrow}${heading(section)}${intro}<ul>${(section.projectList ?? []).map((project: any) => card(project.title, project.summary, pathForDoc(project))).join("")}</ul>`;
       break;
     case "caseHighlightSection":
-      inner = section.caseDoc ? `${heading(section)}<p><a href="${esc(pathForDoc(section.caseDoc))}">${esc(section.caseDoc.title)}</a> — ${esc(section.caseDoc.summary)}</p>` : "";
+      inner = section.caseDoc ? `${heading(section)}<p><a href="${esc(pathForDoc(section.caseDoc))}">${esc(section.caseDoc.title)}</a>: ${esc(section.caseDoc.summary)}</p>` : "";
       break;
     case "testimonialsSection":
       inner = `${heading(section)}${(section.testimonialList ?? []).map((item: any) => `<blockquote><p>${esc(item.quote)}</p><footer>${esc(item.name)}${item.company ? `, ${esc(item.company)}` : ""}</footer></blockquote>`).join("")}`;
@@ -135,7 +135,7 @@ function sectionHtml(section: any): string {
       inner = `${heading(section)}${intro}<ul>${(section.locationList ?? []).map((location: any) => card(location.name || location.title, location.summary, pathForDoc(location))).join("")}${(section.extraAreas ?? []).map((area: string) => `<li>${esc(area)}</li>`).join("")}</ul>`;
       break;
     case "teamSection":
-      inner = `${heading(section)}<ul>${(section.peopleList ?? []).map((person: any) => card(`${person.name}${person.role ? ` — ${person.role}` : ""}`, person.shortBio, person.slug ? `/authors/${person.slug}` : undefined)).join("")}</ul>`;
+      inner = `${heading(section)}<ul>${(section.peopleList ?? []).map((person: any) => card(`${person.name}${person.role ? `, ${person.role}` : ""}`, person.shortBio, person.slug ? `/authors/${person.slug}` : undefined)).join("")}</ul>`;
       break;
     case "postsSection":
       inner = `${heading(section)}<ul>${(section.postList ?? []).slice(0, section.limit ?? 3).map((post: any) => card(post.title, post.excerpt, pathForDoc(post))).join("")}</ul>`;

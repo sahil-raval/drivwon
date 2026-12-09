@@ -62,7 +62,7 @@ export default function LeadForm({ form, campaign, compact = false }: { form?: L
     return (
       <div className="rounded-3xl border border-primary/30 bg-primary/10 p-8 text-center" role="status">
         <CheckCircle2 className="mx-auto mb-4 h-10 w-10 text-primary" aria-hidden />
-        <p className="text-2xl font-bold text-white">{config.successTitle || "Thanks — we got your message"}</p>
+        <p className="text-2xl font-bold text-white">{config.successTitle || "Thanks, we got your message"}</p>
         <p className="mt-2 text-muted-foreground">{config.successMessage || "We reply within one business day."}</p>
       </div>
     );

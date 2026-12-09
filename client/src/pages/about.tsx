@@ -167,7 +167,7 @@ export default function About() {
               },
               {
                 title: "Industry Expertise",
-                desc: "Deep understanding of real-world challenges across multiple industries—from tech to real estate to e-commerce.",
+                desc: "Deep understanding of real-world challenges across multiple industries, from tech to real estate to e-commerce.",
               },
               {
                 title: "Practical Solutions",

@@ -14,7 +14,7 @@ async function getTemplate() {
   for (const candidate of [path.join(process.cwd(), "dist", "template.html"), path.join(process.cwd(), "..", "dist", "template.html")]) {
     try { template = await fs.readFile(candidate, "utf8"); return template; } catch { /* try next */ }
   }
-  throw new Error("dist/template.html is missing — check vercel.json includeFiles.");
+  throw new Error("dist/template.html is missing; check vercel.json includeFiles.");
 }
 
 export default async function handler(req: IncomingMessage, res: ServerResponse) {

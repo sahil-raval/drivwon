@@ -1,12 +1,12 @@
 /**
- * Lead capture. Stores each enquiry in Sanity as a PRIVATE document (ID "leads.<uuid>" — documents with a
+ * Lead capture. Stores each enquiry in Sanity as a PRIVATE document (ID "leads.<uuid>": documents with a
  * dot in the ID are never returned to unauthenticated requests, even in a public dataset), then optionally
  * emails it (Resend) and forwards it to a webhook (Zapier/Make/CRM).
  *
  * Server env:
- *   SANITY_LEADS_TOKEN (or SANITY_WRITE_TOKEN) — Editor token, server-side only
- *   LEAD_NOTIFY_EMAIL, LEAD_FROM_EMAIL, RESEND_API_KEY — optional email alerts
- *   LEAD_WEBHOOK_URL — optional JSON webhook
+ *   SANITY_LEADS_TOKEN (or SANITY_WRITE_TOKEN): Editor token, server-side only
+ *   LEAD_NOTIFY_EMAIL, LEAD_FROM_EMAIL, RESEND_API_KEY: optional email alerts
+ *   LEAD_WEBHOOK_URL: optional JSON webhook
  */
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
@@ -27,7 +27,7 @@ const leadSchema = z.object({
     device: z.string().max(40).optional(),
     campaign: z.string().max(200).optional(),
   }).partial().default({}),
-  website: z.string().max(200).optional(), // honeypot — real people never fill this
+  website: z.string().max(200).optional(), // honeypot: real people never fill this
   startedAt: z.number().optional(),
 });
 
@@ -127,7 +127,7 @@ export async function handleLead(raw: unknown, ip: string): Promise<LeadResult> 
       console.error("[leads] Could not store lead in Sanity", error);
     }
   } else {
-    console.warn("[leads] SANITY_LEADS_TOKEN is not set — lead not stored in Sanity.");
+    console.warn("[leads] SANITY_LEADS_TOKEN is not set; lead not stored in Sanity.");
   }
 
   const tasks: Promise<unknown>[] = [];

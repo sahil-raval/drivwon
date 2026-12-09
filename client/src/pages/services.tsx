@@ -22,7 +22,7 @@ import {
 // ── Stats ──────────────────────────────────────────────────────────────────────
 const stats = [
   { value: "14", label: "Services", sub: "Websites, SEO, AI search, AI agents and automation" },
-  { value: "100%", label: "In-House Build", sub: "No outsourcing — one team, start to finish" },
+  { value: "100%", label: "In-House Build", sub: "No outsourcing: one team, start to finish" },
   { value: "$0", label: "Lock-in", sub: "Month-to-month plans, fixed written quotes" },
   { value: "1 day", label: "Reply time", sub: "We reply within one business day" },
 ];
@@ -33,7 +33,7 @@ const services = [
     icon: <Code2 className="w-7 h-7" />,
     title: "Custom Software & SaaS Development",
     description:
-      "Bespoke software products built around your workflow, not the other way around — from MVP to scalable SaaS platforms.",
+      "Bespoke software products built around your workflow, not the other way around, from MVP to scalable SaaS platforms.",
   },
   {
     icon: <Bot className="w-7 h-7" />,
@@ -51,13 +51,13 @@ const services = [
     icon: <BarChart3 className="w-7 h-7" />,
     title: "Data Analytics & Dashboards",
     description:
-      "Reporting pipelines and BI dashboards that turn raw data into decisions — built for the metrics that actually matter to you.",
+      "Reporting pipelines and BI dashboards that turn raw data into decisions, built for the metrics that actually matter to you.",
   },
   {
     icon: <ShoppingCart className="w-7 h-7" />,
     title: "E-commerce Development",
     description:
-      "Online store setup and development across Shopify, WooCommerce, or fully custom builds — tailored to how you sell.",
+      "Online store setup and development across Shopify, WooCommerce, or fully custom builds, tailored to how you sell.",
   },
   {
     icon: <Globe className="w-7 h-7" />,
@@ -81,13 +81,13 @@ const services = [
     icon: <Sparkles className="w-7 h-7" />,
     title: "UI/UX & Product Design",
     description:
-      "Design that supports the build, not just decorates it — wireframes, prototypes, and polished interfaces for web and app.",
+      "Design that supports the build, not just decorates it: wireframes, prototypes, and polished interfaces for web and app.",
   },
   {
     icon: <Search className="w-7 h-7" />,
     title: "Search Engine Optimisation (SEO)",
     description:
-      "Organic search strategy focused on visibility and ranking that compounds — technical SEO, content, and on-page optimisation.",
+      "Organic search strategy focused on visibility and ranking that compounds: technical SEO, content, and on-page optimisation.",
   },
   {
     icon: <Megaphone className="w-7 h-7" />,
@@ -109,7 +109,7 @@ const steps = [
     num: "01",
     title: "Discovery & Strategy",
     description:
-      "We start by understanding your business, your users, and your goals — mapping out the right mix of services to get there.",
+      "We start by understanding your business, your users, and your goals, then map out the right mix of services to get there.",
     bullets: [
       "Stakeholder interviews",
       "Technical & market assessment",
@@ -133,7 +133,7 @@ const steps = [
     num: "03",
     title: "Build & Integrate",
     description:
-      "Our team builds your software, app, store, or automation in-house — integrating AI, analytics, and third-party tools as needed.",
+      "Our team builds your software, app, store, or automation in-house, integrating AI, analytics, and third-party tools as needed.",
     bullets: [
       "Agile, milestone-based delivery",
       "Continuous testing & QA",
@@ -145,7 +145,7 @@ const steps = [
     num: "04",
     title: "Launch & Grow",
     description:
-      "We launch with you, then keep optimising — through SEO, marketing, dashboards, and ongoing support.",
+      "We launch with you, then keep optimising through SEO, marketing, dashboards, and ongoing support.",
     bullets: [
       "Deployment & go-live support",
       "SEO & marketing activation",
@@ -218,7 +218,7 @@ export default function Services() {
             Our Services
           </h1>
           <p className="text-xl text-muted-foreground">
-            From custom software and AI agents to branding, marketing, and everything in between —
+            From custom software and AI agents to branding, marketing, and everything in between:
             one team, end-to-end, built to move your business forward.
           </p>
         </motion.div>
@@ -286,7 +286,7 @@ export default function Services() {
               Our Process
             </span>
             <h2 className="text-3xl md:text-5xl font-display font-bold mb-4">
-              From Strategy to Launch — and Beyond
+              From Strategy to Launch and Beyond
             </h2>
             <p className="text-muted-foreground text-lg">
               A consistent process across every service line, so nothing falls through the cracks.
@@ -339,7 +339,7 @@ export default function Services() {
             Built for Businesses Like Yours
           </h2>
           <p className="text-muted-foreground text-lg">
-            Our services flex to fit the stage and shape of your business — whether you're launching
+            Our services flex to fit the stage and shape of your business, whether you're launching
             or scaling.
           </p>
         </motion.div>
@@ -375,8 +375,8 @@ export default function Services() {
               Ready to Build Something?
             </h2>
             <p className="text-muted-foreground text-lg mb-10">
-              Tell us what you're working on — software, an app, an AI agent, or a full brand
-              refresh — and we'll map out the right services to get you there.
+              Tell us what you're working on (software, an app, an AI agent, or a full brand
+              refresh) and we'll map out the right services to get you there.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <a

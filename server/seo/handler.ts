@@ -169,7 +169,7 @@ export async function sitemapXml(): Promise<SeoResponse> {
 export async function robotsTxt(): Promise<SeoResponse> {
   const settings = await loadSettings();
   const base = siteUrlOf(settings);
-  const lines = ["# Drivwon robots.txt — edit in Sanity → Site settings → Robots & AI crawlers", "User-agent: *", "Allow: /", "Disallow: /studio", "Disallow: /api/", "Disallow: /drivwon/", "Disallow: /dashboard", "Disallow: /*?*utm_", "Disallow: /*?*gclid=", "Disallow: /*?*fbclid=", ""];
+  const lines = ["# Drivwon robots.txt: edit in Sanity → Site settings → Robots & AI crawlers", "User-agent: *", "Allow: /", "Disallow: /studio", "Disallow: /api/", "Disallow: /drivwon/", "Disallow: /dashboard", "Disallow: /*?*utm_", "Disallow: /*?*gclid=", "Disallow: /*?*fbclid=", ""];
   for (const bot of settings?.blockedAiBots ?? []) lines.push(`User-agent: ${bot}`, "Disallow: /", "");
   if (settings?.robotsExtra) lines.push(String(settings.robotsExtra), "");
   lines.push(`Sitemap: ${base}/sitemap.xml`, "");

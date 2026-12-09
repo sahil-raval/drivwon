@@ -59,7 +59,7 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
           ))}
           <div>
             <p className="mb-4 font-display font-bold text-white">Contact</p>
-            {/* NAP — must match the Google Business Profile exactly. */}
+            {/* NAP: must match the Google Business Profile exactly. */}
             <address className="space-y-1 text-sm not-italic text-muted-foreground">
               <p className="text-white">{name}</p>
               {settings?.showAddress && settings?.streetAddress && <p>{settings.streetAddress}</p>}

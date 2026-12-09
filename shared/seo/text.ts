@@ -32,7 +32,7 @@ export function headingsFromPt(blocks: unknown) {
     .filter((heading) => heading.text);
 }
 
-/** Plain text of all visible sections — used for word counts and crawler HTML. */
+/** Plain text of all visible sections: used for word counts and crawler HTML. */
 export function sectionsText(sections: unknown): string {
   if (!Array.isArray(sections)) return "";
   return sections

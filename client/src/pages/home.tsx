@@ -64,7 +64,7 @@ export default function Home() {
               <TextReveal text="Future Proof Digital Experiences" />
             </h1>
             <p className="text-lg md:text-xl text-muted-foreground mb-10 max-w-2xl mx-auto font-light leading-relaxed">
-              Websites, SEO and AI automation that win Geelong businesses more customers — built in-house by developers and AI engineers.
+              Websites, SEO and AI automation that win Geelong businesses more customers, built in-house by developers and AI engineers.
             </p>
             <div className="flex flex-col sm:flex-row gap-4 justify-center">
               <Link href="/quotation">

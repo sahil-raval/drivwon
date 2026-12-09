@@ -14,7 +14,7 @@ type Section = Record<string, any> & { _type: string; _key: string };
 const gridCols: Record<number, string> = { 2: "md:grid-cols-2", 3: "md:grid-cols-2 lg:grid-cols-3", 4: "md:grid-cols-2 lg:grid-cols-4" };
 
 function Reveal({ children, enabled = true, delay = 0, className }: { children: React.ReactNode; enabled?: boolean; delay?: number; className?: string }) {
-  // Lightweight scroll reveal (CSS + IntersectionObserver) — replaces framer-motion in the first-load bundle.
+  // Lightweight scroll reveal (CSS + IntersectionObserver): replaces framer-motion in the first-load bundle.
   const ref = useRef<HTMLDivElement>(null);
   const [shown, setShown] = useState(!enabled);
   useEffect(() => {
