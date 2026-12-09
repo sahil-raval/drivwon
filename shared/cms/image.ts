@@ -22,7 +22,7 @@ export function imageUrl(source: unknown, width = 1600, height?: number) {
   return image.url();
 }
 
-/** Width and height from the asset id (image-<hash>-1200x800-jpg) — prevents layout shift (CLS). */
+/** Width and height from the asset id (image-<hash>-1200x800-jpg): prevents layout shift (CLS). */
 export function imageDimensions(source: unknown): { width: number; height: number } | undefined {
   const id = assetId(source);
   const match = id?.match(/-(\d+)x(\d+)-[a-z]+$/);

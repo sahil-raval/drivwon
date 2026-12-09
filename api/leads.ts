@@ -1,4 +1,4 @@
-/** Vercel function: POST /api/leads — stores website enquiries privately in Sanity. */
+/** Vercel function: POST /api/leads: stores website enquiries privately in Sanity. */
 import type { IncomingMessage, ServerResponse } from "node:http";
 import { handleLead } from "../server/leads.js";
 
