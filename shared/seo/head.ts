@@ -75,6 +75,8 @@ function entityNodes(entities?: any[]) {
 
 function personNode(person: any, base: string) {
   if (!person?.name) return undefined;
+  // A team byline is the company itself, not a person.
+  if (/\bteam\b/i.test(person.name)) return clean({ "@id": `${base}/#organization`, "@type": "Organization", name: "Drivwon", url: base });
   return clean({
     "@type": "Person",
     "@id": person.slug ? `${base}/authors/${person.slug}#person` : undefined,
