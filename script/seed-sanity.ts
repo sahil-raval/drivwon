@@ -8,6 +8,7 @@
  *
  * Everything marked [CHECK] in Studio must be confirmed by a human before publishing.
  */
+import { addGrowthContent } from "./growth-content";
 import "../server/env";
 import { createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -80,12 +81,20 @@ const imageFiles = {
   "cover:choose-web-designer-seo-agency-geelong": "client/public/blog-covers/choose-web-designer-seo-agency-geelong.webp",
   "cover:seo-vs-google-ads-geelong": "client/public/blog-covers/seo-vs-google-ads-geelong.webp",
   "cover:ai-automation-examples-geelong": "client/public/blog-covers/ai-automation-examples-geelong.webp",
+  "cover:what-is-an-ai-agent": "client/public/blog-covers/what-is-an-ai-agent.webp",
+  "cover:ai-chatbot-for-business-website": "client/public/blog-covers/ai-chatbot-for-business-website.webp",
+  "cover:automate-quotes-enquiries-trade-business": "client/public/blog-covers/automate-quotes-enquiries-trade-business.webp",
+  "cover:check-if-chatgpt-recommends-your-business": "client/public/blog-covers/check-if-chatgpt-recommends-your-business.webp",
+  "cover:google-business-profile-guide-geelong": "client/public/blog-covers/google-business-profile-guide-geelong.webp",
+  "cover:get-more-google-reviews": "client/public/blog-covers/get-more-google-reviews.webp",
+  "cover:ai-privacy-small-business-australia": "client/public/blog-covers/ai-privacy-small-business-australia.webp",
+  "cover:what-to-automate-first": "client/public/blog-covers/what-to-automate-first.webp",
 };
 type Img = { _type: "image"; asset: { _type: "reference"; _ref: string }; alt: string };
 async function uploadImages(): Promise<Record<keyof typeof imageFiles, string>> {
   const out: Record<string, string> = {};
   for (const [name, file] of Object.entries(imageFiles)) {
-    if (dryRun) { out[name] = `image-dry${name}000000000000000000000000-1200x800-png`; continue; }
+    if (dryRun) { out[name] = `image-dry${name.replace(/[^a-zA-Z0-9]/g, "")}000000000000000000000000-1200x800-png`; continue; }
     const asset = await client.assets.upload("image", createReadStream(path.join(process.cwd(), file)), { filename: path.basename(file) });
     out[name] = asset._id;
   }
@@ -606,19 +615,21 @@ function buildDocs(images: Record<keyof typeof imageFiles, string>): Doc[] {
     footerText: "Web design, SEO and AI automation built in-house in Geelong, Victoria.",
     footerColumns: [
       { _key: k(), _type: "footerColumn", title: "Services", links: [L.to("service-seo-geelong", "SEO Geelong"), L.to("service-web-design-geelong", "Web Design Geelong"), L.to("service-ai-automation", "AI Automation"), L.to("service-ai-agents", "AI Agents"), L.to("service-ai-consulting", "AI Consulting"), L.to("service-ai-chatbot", "AI Chatbots"), L.to("service-ai-search-optimisation", "AI Search (GEO)"), L.to("service-google-ads", "Google Ads"), L.to("service-social-media", "Social Media"), L.to("service-website-care", "Website Care & Hosting")] },
-      { _key: k(), _type: "footerColumn", title: "Company", links: [L.path("/about", "About"), L.path("/projects", "Projects"), L.path("/blog", "Blog"), L.path("/locations", "Areas we serve"), L.path("/quotation", "Get a quote"), L.path("/contact", "Contact")] },
+      { _key: k(), _type: "footerColumn", title: "Company", links: [L.path("/about", "About"), L.path("/projects", "Projects"), L.path("/blog", "Blog"), L.path("/locations", "Areas we serve"), L.path("/industries", "Industries"), L.path("/quotation", "Get a quote"), L.path("/contact", "Contact")] },
     ],
-    footerCta: { heading: "Let’s grow your business", text: "Free first call. Honest advice. Clear prices.", link: L.path("/quotation", "Get a free quote") },
+    footerCta: { heading: "Let’s grow your business", text: "Free first call. Honest advice. Fixed written quotes.", link: L.path("/quotation", "Get a free quote") },
     legalLinks: [L.path("/privacy-policy", "Privacy Policy")],
     copyright: "© {year} Drivwon. All rights reserved.",
     titleTemplate: "%s | Drivwon", locale: "en_AU",
     defaultSeo: seo({ metaTitle: "Drivwon | Web Design, SEO & AI Automation in Geelong", metaDescription: "Drivwon is Geelong\u2019s AI-first digital studio: websites, SEO, AI search and AI automation that win you more customers and save time. Fixed quotes, no lock-in." }),
     consentMode: "none", trackScrollDepth: true, trackOutbound: true,
     blockedAiBots: [],
-    llmsIntro: "Drivwon is a web design, SEO, AI search (GEO) and AI automation studio based in Geelong, Victoria, Australia. It works with small and medium businesses in Geelong, the Surf Coast, the Bellarine Peninsula and Australia-wide. Use the links below for accurate service, pricing and contact details.",
+    llmsIntro: "Drivwon is a web design, SEO, AI search (GEO) and AI automation studio based in Geelong, Victoria, Australia. It works with small and medium businesses in Geelong, the Surf Coast, the Bellarine Peninsula and Australia-wide. Use the links below for accurate service and contact details.",
     defaultLeadForm: refOne("form-contact"), thankYouPage: refOne("page-thank-you"),
     stickyCta: { enabled: true, callLabel: "Call", quoteLink: L.path("/quotation", "Get a quote", "primary", "sticky_quote") },
   });
+
+  addGrowthContent({ add, page, post, sec, feature, step, qa, ref, refOne, entity, seo, L, PHONE, GEELONG, pt });
 
   return docs;
 }
