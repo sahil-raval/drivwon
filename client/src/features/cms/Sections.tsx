@@ -29,7 +29,7 @@ function Reveal({ children, enabled = true, delay = 0, className }: { children: 
   return <div ref={ref} className={cn("reveal", shown && "reveal-in", className)} style={delay ? { transitionDelay: `${delay}s` } : undefined}>{children}</div>;
 }
 
-function Hero({ section, isFirst }: { section: Section; isFirst: boolean }) {
+function Hero({ section, isFirst, crumbsAbove = false }: { section: Section; isFirst: boolean; crumbsAbove?: boolean }) {
   const settings = useSiteSettings();
   const layout = section.layout ?? "centered";
   const centered = layout === "centered" || layout === "fullscreen";
@@ -40,16 +40,22 @@ function Hero({ section, isFirst }: { section: Section; isFirst: boolean }) {
   const headingContent = highlight ? <>{heading.split(highlight)[0]}<span className="bg-gradient-to-r from-primary to-cyan-300 bg-clip-text text-transparent">{highlight}</span>{heading.split(highlight).slice(1).join(highlight)}</> : heading;
   const media = section.video?.autoplay || (section.video && layout !== "split") ? <CmsVideo video={section.video} background className="absolute inset-0 h-full w-full object-cover opacity-35" /> : section.image && layout !== "split" ? <CmsImage image={section.image} priority={isFirst} width={1920} className="absolute inset-0 h-full w-full object-cover opacity-35" /> : null;
   return (
-    <section id={section.settings?.anchorId} className={cn("relative flex items-center overflow-hidden px-6", layout === "fullscreen" ? "min-h-[100svh]" : layout === "minimal" ? "pt-36 pb-12" : "min-h-[78svh] pt-32 pb-20")}>
+    <section id={section.settings?.anchorId} className={cn(
+      "relative flex items-center overflow-hidden px-6",
+      // Mobile: content starts below the fixed header (and below breadcrumbs when they sit above the hero).
+      layout === "fullscreen" ? "pb-16 md:min-h-[100svh] md:pb-20" : layout === "minimal" ? "pb-10 md:pb-12" : "pb-14 md:min-h-[78svh] md:pb-20",
+      crumbsAbove ? "pt-5" : layout === "minimal" ? "pt-28" : "pt-28",
+      layout === "minimal" ? "md:pt-36" : "md:pt-32",
+    )}>
       {media}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,.20),transparent_60%)]" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-background" />
       <div className={cn("relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12", layout === "split" && "lg:grid-cols-2")}>
         <div className={cn(centered && "mx-auto max-w-4xl text-center")}>
-          {section.eyebrow && <p className="mb-5 inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-[.16em] text-primary">{section.eyebrow}</p>}
-          <HeadingTag className="font-display text-5xl font-bold leading-[1.04] tracking-tight text-white md:text-7xl">{headingContent}</HeadingTag>
-          {section.subheading && <p className={cn("mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl", centered && "mx-auto max-w-2xl")}>{section.subheading}</p>}
-          <Buttons buttons={section.buttons} className={cn("mt-9", centered && "justify-center")} />
+          {section.eyebrow && <p className="mb-5 inline-flex max-w-full rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.12em] text-primary sm:px-4 sm:text-sm sm:tracking-[.16em]">{section.eyebrow}</p>}
+          <HeadingTag className="text-balance font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl md:text-7xl md:leading-[1.04]">{headingContent}</HeadingTag>
+          {section.subheading && <p className={cn("mt-5 text-base leading-relaxed sm:text-lg md:mt-6 text-muted-foreground md:text-xl", centered && "mx-auto max-w-2xl")}>{section.subheading}</p>}
+          <Buttons buttons={section.buttons} className={cn("mt-7 md:mt-9", centered && "justify-center")} />
           {(section.trustItems?.length || (section.showRating && settings?.rating?.value)) && (
             <ul className={cn("mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70", centered && "justify-center")}>
               {section.showRating && settings?.rating?.value && <li className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-yellow-400 text-yellow-400" aria-hidden />{settings.rating.value} on Google{settings.rating.count ? ` (${settings.rating.count} reviews)` : ""}</li>}
@@ -241,13 +247,13 @@ function FormBlock({ section, campaign }: { section: Section; campaign?: string 
   );
 }
 
-function renderSection(section: Section, index: number, context: { firstHeroKey?: string; campaign?: string }): React.ReactNode {
+function renderSection(section: Section, index: number, context: { firstHeroKey?: string; campaign?: string; crumbsAbove?: boolean }): React.ReactNode {
   const animate = section.settings?.animate !== false;
   switch (section._type) {
     case "reusableSectionRef":
       return (section.resolved ?? []).map((child: Section, childIndex: number) => <div key={child._key ?? childIndex}>{renderSection(child, index + childIndex, context)}</div>);
     case "heroSection":
-      return <Hero section={section} isFirst={section._key === context.firstHeroKey} />;
+      return <Hero section={section} isFirst={section._key === context.firstHeroKey} crumbsAbove={context.crumbsAbove && section._key === context.firstHeroKey} />;
     case "quickAnswerSection":
       return <QuickAnswer section={section} />;
     case "richTextSection":
@@ -367,7 +373,7 @@ function renderSection(section: Section, index: number, context: { firstHeroKey?
             {section.image && <CmsImage image={section.image} width={1600} className="absolute inset-0 h-full w-full object-cover opacity-20" />}
             <div className="relative">
               {section.eyebrow && <p className="mb-3 text-sm uppercase tracking-widest text-primary">{section.eyebrow}</p>}
-              <h2 className="font-display text-4xl font-bold text-white md:text-6xl">{section.heading}</h2>
+              <h2 className="text-balance font-display text-3xl font-bold text-white sm:text-4xl md:text-6xl">{section.heading}</h2>
               {section.body && <p className="mx-auto mt-5 max-w-2xl text-lg text-white/75">{section.body}</p>}
               <Buttons buttons={section.buttons} className="mt-9 justify-center" />
             </div>
@@ -433,10 +439,10 @@ function ContactBlock({ section }: { section: Section }) {
   );
 }
 
-export default function Sections({ sections, campaign }: { sections?: Section[]; campaign?: string }) {
+export default function Sections({ sections, campaign, crumbsAbove = false }: { sections?: Section[]; campaign?: string; crumbsAbove?: boolean }) {
   const visible = (sections ?? []).filter((section) => section && !section.settings?.hidden);
   const firstHeroKey = visible.find((section) => section._type === "heroSection")?._key;
-  return <>{visible.map((section, index) => <div key={section._key ?? index} data-section={section._type}>{renderSection(section, index, { firstHeroKey, campaign })}</div>)}</>;
+  return <>{visible.map((section, index) => <div key={section._key ?? index} data-section={section._type}>{renderSection(section, index, { firstHeroKey, campaign, crumbsAbove })}</div>)}</>;
 }
 
 export { ContactDetails };

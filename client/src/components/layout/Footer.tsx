@@ -1,5 +1,6 @@
+import { useEffect } from "react";
 import { Link } from "wouter";
-import { Phone } from "lucide-react";
+import { MessageCircle, Phone } from "lucide-react";
 import logoFallback from "@/assets/logo.png";
 import { hrefForLink } from "@shared/cms/routes";
 import { isPrivateWorkspacePath, useSiteSettings } from "@/features/cms/useSiteSettings";
@@ -34,6 +35,11 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
   const email = settings?.email || "info@drivwon.com";
   const socials = (settings?.socialLinks ?? []).filter((item: any) => item?.url && item.showInFooter !== false);
   const sticky = settings?.stickyCta;
+  const showStickyBar = sticky?.enabled !== false && Boolean(settings?.phone);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-sticky-bar", showStickyBar);
+    return () => document.documentElement.removeAttribute("data-sticky-bar");
+  }, [showStickyBar]);
 
   return (
     <>
@@ -78,9 +84,10 @@ export default function Footer({ minimal = false }: { minimal?: boolean }) {
         </div>
       </footer>
       {sticky?.enabled !== false && phoneHref && (
-        <div className="fixed inset-x-0 bottom-0 z-40 grid grid-cols-2 gap-2 border-t border-white/10 bg-background/95 p-3 backdrop-blur md:hidden">
-          <a href={phoneHref} className="flex items-center justify-center gap-2 rounded-xl border border-white/15 py-3 font-semibold text-white" data-track="sticky_call"><Phone className="h-4 w-4" aria-hidden />{sticky?.callLabel || "Call"}</a>
-          {sticky?.quoteLink ? <CmsLink link={sticky.quoteLink} className="justify-center rounded-xl py-3" arrow={false} /> : <Link href="/quotation" className="flex items-center justify-center rounded-xl bg-primary py-3 font-semibold text-white" data-track="sticky_quote">Get a quote</Link>}
+        <div className="mobile-sticky-bar fixed inset-x-0 bottom-0 z-40 flex gap-2 border-t border-white/10 bg-background/95 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))] backdrop-blur md:hidden">
+          <a href={phoneHref} className="flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-3 font-semibold text-white" data-track="sticky_call"><Phone className="h-4 w-4" aria-hidden />{sticky?.callLabel || "Call"}</a>
+          <button type="button" onClick={() => window.dispatchEvent(new Event("drivwon:open-chat"))} className="sticky-chat-button flex flex-1 items-center justify-center gap-2 rounded-xl border border-white/15 py-3 font-semibold text-white" data-track="sticky_chat"><MessageCircle className="h-4 w-4" aria-hidden />Chat</button>
+          {sticky?.quoteLink ? <CmsLink link={sticky.quoteLink} className="flex-[1.3] justify-center rounded-xl px-3 py-3" arrow={false} /> : <Link href="/quotation" className="flex flex-[1.3] items-center justify-center rounded-xl bg-primary py-3 font-semibold text-white" data-track="sticky_quote">Get a quote</Link>}
         </div>
       )}
     </>

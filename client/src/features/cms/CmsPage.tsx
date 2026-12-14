@@ -116,10 +116,10 @@ export function DocumentView({ doc, path }: { doc: any; path: string }) {
       <Head doc={doc} path={path} />
       <Navbar minimal={landing && doc.hideNavigation} />
       <main id="main">
-        {showCrumbs && <div className={hero ? "absolute left-0 right-0 top-24 z-20 mx-auto max-w-6xl px-6" : "mx-auto max-w-6xl px-6 pt-32"}><Breadcrumbs items={crumbs} /></div>}
+        {showCrumbs && <div className={hero ? "relative z-20 mx-auto max-w-6xl px-6 pt-24 md:absolute md:left-0 md:right-0 md:top-24 md:pt-0" : "mx-auto max-w-6xl px-6 pt-28 md:pt-32"}><Breadcrumbs items={crumbs} /></div>}
         {!hero && (
-          <header className={`mx-auto max-w-6xl px-6 ${showCrumbs ? "pt-2" : "pt-36"} pb-6`}>
-            <h1 className="font-display text-5xl font-bold leading-tight text-white md:text-7xl">{doc.title}</h1>
+          <header className={`mx-auto max-w-6xl px-6 ${showCrumbs ? "pt-2" : "pt-28 md:pt-36"} pb-6`}>
+            <h1 className="text-balance font-display text-[2.15rem] font-bold leading-tight text-white sm:text-5xl md:text-7xl">{doc.title}</h1>
             {doc.summary && <p className="mt-6 max-w-3xl text-xl text-muted-foreground">{doc.summary}</p>}
             {doc._type === "caseStudy" && doc.mainImage && <CmsImage image={doc.mainImage} priority width={1600} className="mt-10 w-full rounded-3xl object-cover" />}
           </header>
@@ -131,7 +131,7 @@ export function DocumentView({ doc, path }: { doc: any; path: string }) {
             {doc.seo?.quickAnswer && !(doc.sections ?? []).some((section: any) => section._type === "quickAnswerSection") && (
               <Sections sections={[{ _type: "quickAnswerSection", _key: "seo-quick-answer", question: doc.seo.focusKeyword ? `${doc.title}: the short answer` : "The short answer", answer: doc.seo.quickAnswer, points: doc.seo.keyFacts, label: "Quick answer" }]} />
             )}
-            <Sections sections={doc.sections} campaign={doc.campaign} />
+            <Sections sections={doc.sections} campaign={doc.campaign} crumbsAbove={showCrumbs && Boolean(hero)} />
             <DocExtras doc={doc} />
             <DocFaqs faqs={doc.faqs} />
             <RelatedServices list={doc.relatedServices} />

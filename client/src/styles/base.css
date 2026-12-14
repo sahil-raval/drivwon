@@ -77,3 +77,11 @@
 .ssr-shell a { color: hsl(263 90% 78%); }
 .ssr-shell ul, .ssr-shell ol { padding-left: 1.25rem; }
 [data-hide-chat] .drivwon-chat { display: none; }
+
+/* Mobile: the bottom bar has a Chat button, so hide the floating chat bubble (the chat panel still opens). */
+@media (max-width: 767px) {
+  [data-sticky-bar] .drivwon-chat-launcher { display: none; }
+  [data-hide-chat] .sticky-chat-button { display: none; }
+  [data-menu-open] .mobile-sticky-bar,
+  [data-menu-open] .drivwon-chat { display: none; }
+}

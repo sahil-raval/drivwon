@@ -72,7 +72,7 @@ export default function BlogArticle() {
         <article>
           <header className="mx-auto max-w-3xl">
             <div className="flex flex-wrap gap-2">{(post.categories ?? []).map((category: any) => <Link key={category.slug} href={`/blog/category/${category.slug}`} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">{category.title}</Link>)}</div>
-            <h1 className="mt-5 font-display text-4xl font-bold leading-tight text-white md:text-6xl">{post.title}</h1>
+            <h1 className="mt-5 text-balance font-display text-[2rem] font-bold leading-tight text-white sm:text-4xl md:text-6xl">{post.title}</h1>
             <p className="mt-5 text-xl leading-relaxed text-muted-foreground">{post.excerpt}</p>
             <div className="mt-6 flex flex-wrap items-center justify-between gap-4 border-y border-white/10 py-4">
               <div className="flex items-center gap-3 text-sm text-muted-foreground">

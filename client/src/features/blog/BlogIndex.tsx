@@ -38,9 +38,9 @@ export default function BlogIndex() {
       <Navbar />
       <main id="main">
         {page?.sections?.length ? <Sections sections={page.sections} /> : (
-          <header className="mx-auto max-w-6xl px-6 pb-6 pt-36">
+          <header className="mx-auto max-w-6xl px-6 pb-6 pt-28 md:pt-36">
             <p className="mb-4 text-sm font-semibold uppercase tracking-[.2em] text-primary">Drivwon blog</p>
-            <h1 className="max-w-3xl font-display text-5xl font-bold text-white md:text-7xl">SEO, web design and AI guides for Geelong businesses.</h1>
+            <h1 className="max-w-3xl text-balance font-display text-[2.15rem] font-bold leading-tight text-white sm:text-5xl md:text-7xl">SEO, web design and AI guides for Geelong businesses.</h1>
             <p className="mt-6 max-w-2xl text-lg text-muted-foreground">Plain-English advice on getting found on Google and AI search, building websites that convert and using automation to save time.</p>
           </header>
         )}
@@ -69,9 +69,9 @@ export function CategoryPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Head doc={data} path={path} list={data.posts} />
       <Navbar />
-      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-36">
+      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
         <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground"><Link href="/" className="hover:text-primary">Home</Link> / <Link href="/blog" className="hover:text-primary">Blog</Link> / <span className="text-white/80">{data.title}</span></nav>
-        <h1 className="font-display text-5xl font-bold text-white md:text-6xl">{data.title}</h1>
+        <h1 className="text-balance font-display text-[2.15rem] font-bold leading-tight text-white sm:text-5xl md:text-6xl">{data.title}</h1>
         {data.description && <p className="mt-5 max-w-3xl text-lg text-muted-foreground">{data.description}</p>}
         <div className="mt-12"><PostGrid posts={data.posts ?? []} /></div>
       </main>
@@ -89,11 +89,11 @@ export function AuthorPage() {
     <div className="min-h-screen bg-background text-foreground">
       <Head doc={data} path={path} list={data.posts} />
       <Navbar />
-      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-36">
+      <main id="main" className="mx-auto max-w-6xl px-6 pb-24 pt-28 md:pt-36">
         <header className="grid items-center gap-8 md:grid-cols-[auto_1fr]">
           {data.image && <CmsImage image={data.image} width={320} height={320} priority className="h-40 w-40 rounded-full object-cover" />}
           <div>
-            <h1 className="font-display text-5xl font-bold text-white">{data.name}</h1>
+            <h1 className="font-display text-[2.15rem] font-bold leading-tight text-white sm:text-5xl">{data.name}</h1>
             {data.role && <p className="mt-2 text-xl text-primary">{data.role}</p>}
             {data.shortBio && <p className="mt-4 max-w-2xl text-lg text-muted-foreground">{data.shortBio}</p>}
             {data.sameAs?.length > 0 && <ul className="mt-4 flex flex-wrap gap-4 text-sm">{data.sameAs.map((url: string) => <li key={url}><a href={url} rel="me noopener noreferrer" target="_blank" className="text-primary hover:underline">{new URL(url).hostname.replace("www.", "")}</a></li>)}</ul>}

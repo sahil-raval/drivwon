@@ -39,13 +39,17 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
   useEffect(() => setIsOpen(false), [location]);
+  useEffect(() => {
+    document.documentElement.toggleAttribute("data-menu-open", isOpen);
+    return () => document.documentElement.removeAttribute("data-menu-open");
+  }, [isOpen]);
 
   const active = (href: string) => (href === "/" ? location === "/" : location === href || location.startsWith(`${href}/`));
 
   return (
     <>
       <a href="#main" className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-primary focus:px-4 focus:py-2 focus:text-white">Skip to content</a>
-      <nav aria-label="Main" className={cn("fixed top-0 z-50 w-full border-b border-transparent transition-all duration-300", scrolled ? "border-white/10 bg-background/85 backdrop-blur-md" : "bg-transparent")}>
+      <nav aria-label="Main" className={cn("fixed top-0 z-50 w-full border-b border-transparent transition-all duration-300", scrolled || isOpen ? "border-white/10 bg-background/95 backdrop-blur-md" : "bg-transparent")}>
         {announcement && !minimal && (
           <div className="bg-primary px-4 py-2 text-center text-sm text-white">
             {announcement.text} {announcement.link && <CmsLink link={announcement.link} asButton={false} className="ml-2 font-semibold underline" />}
@@ -89,7 +93,7 @@ export default function Navbar({ minimal = false }: { minimal?: boolean }) {
         </div>
 
         {isOpen && !minimal && (
-          <div className="animate-menu-in absolute left-0 top-20 flex max-h-[80vh] w-full flex-col gap-1 overflow-y-auto border-b border-white/10 bg-background p-6 md:hidden">
+          <div className="animate-menu-in absolute left-0 top-20 flex h-[calc(100svh-5rem)] w-full flex-col gap-1 overflow-y-auto overscroll-contain border-b border-white/10 bg-background p-6 pb-10 md:hidden">
             {links.map((link) => (
               <div key={link.href}>
                 <Link href={link.href} className={cn("block py-2 font-display text-lg font-medium", active(link.href) ? "text-primary" : "text-white")} onClick={playClick}>{link.label}</Link>
