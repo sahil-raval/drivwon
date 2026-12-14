@@ -116,7 +116,7 @@ export function DocumentView({ doc, path }: { doc: any; path: string }) {
       <Head doc={doc} path={path} />
       <Navbar minimal={landing && doc.hideNavigation} />
       <main id="main">
-        {showCrumbs && <div className={hero ? "absolute left-0 right-0 top-24 z-20 mx-auto max-w-6xl px-6" : "mx-auto max-w-6xl px-6 pt-32"}><Breadcrumbs items={crumbs} /></div>}
+        {showCrumbs && <div className={hero ? "absolute left-0 right-0 top-[5.5rem] z-20 mx-auto max-w-6xl px-5 sm:px-6 md:top-24" : "mx-auto max-w-6xl px-6 pt-32"}><Breadcrumbs items={crumbs} /></div>}
         {!hero && (
           <header className={`mx-auto max-w-6xl px-6 ${showCrumbs ? "pt-2" : "pt-36"} pb-6`}>
             <h1 className="font-display text-5xl font-bold leading-tight text-white md:text-7xl">{doc.title}</h1>

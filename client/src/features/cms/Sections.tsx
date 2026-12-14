@@ -40,18 +40,18 @@ function Hero({ section, isFirst }: { section: Section; isFirst: boolean }) {
   const headingContent = highlight ? <>{heading.split(highlight)[0]}<span className="bg-gradient-to-r from-primary to-cyan-300 bg-clip-text text-transparent">{highlight}</span>{heading.split(highlight).slice(1).join(highlight)}</> : heading;
   const media = section.video?.autoplay || (section.video && layout !== "split") ? <CmsVideo video={section.video} background className="absolute inset-0 h-full w-full object-cover opacity-35" /> : section.image && layout !== "split" ? <CmsImage image={section.image} priority={isFirst} width={1920} className="absolute inset-0 h-full w-full object-cover opacity-35" /> : null;
   return (
-    <section id={section.settings?.anchorId} className={cn("relative flex items-center overflow-hidden px-6", layout === "fullscreen" ? "min-h-[100svh]" : layout === "minimal" ? "pt-36 pb-12" : "min-h-[78svh] pt-32 pb-20")}>
+    <section id={section.settings?.anchorId} className={cn("relative flex items-start overflow-hidden px-5 sm:px-6 md:items-center", layout === "fullscreen" ? "pt-32 pb-16 md:min-h-[100svh] md:pt-0 md:pb-0" : layout === "minimal" ? "pt-36 pb-10 md:pb-12" : "pt-32 pb-14 md:min-h-[78svh] md:pt-32 md:pb-20")}>
       {media}
       <div aria-hidden className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,rgba(139,92,246,.20),transparent_60%)]" />
       <div aria-hidden className="absolute inset-0 bg-gradient-to-b from-black/30 via-black/50 to-background" />
       <div className={cn("relative z-10 mx-auto grid w-full max-w-6xl items-center gap-12", layout === "split" && "lg:grid-cols-2")}>
         <div className={cn(centered && "mx-auto max-w-4xl text-center")}>
-          {section.eyebrow && <p className="mb-5 inline-flex rounded-full border border-primary/30 bg-primary/10 px-4 py-1.5 text-sm font-semibold uppercase tracking-[.16em] text-primary">{section.eyebrow}</p>}
-          <HeadingTag className="font-display text-5xl font-bold leading-[1.04] tracking-tight text-white md:text-7xl">{headingContent}</HeadingTag>
-          {section.subheading && <p className={cn("mt-6 text-lg leading-relaxed text-muted-foreground md:text-xl", centered && "mx-auto max-w-2xl")}>{section.subheading}</p>}
-          <Buttons buttons={section.buttons} className={cn("mt-9", centered && "justify-center")} />
+          {section.eyebrow && <p className="mb-4 inline-flex rounded-full border border-primary/30 bg-primary/10 px-3 py-1 text-xs font-semibold uppercase tracking-[.14em] text-primary sm:mb-5 sm:px-4 sm:py-1.5 sm:text-sm sm:tracking-[.16em]">{section.eyebrow}</p>}
+          <HeadingTag className="font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl sm:leading-[1.04] md:text-7xl">{headingContent}</HeadingTag>
+          {section.subheading && <p className={cn("mt-5 text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg md:text-xl", centered && "mx-auto max-w-2xl")}>{section.subheading}</p>}
+          <Buttons buttons={section.buttons} className={cn("mt-7 sm:mt-9", centered && "justify-center")} />
           {(section.trustItems?.length || (section.showRating && settings?.rating?.value)) && (
-            <ul className={cn("mt-8 flex flex-wrap gap-x-6 gap-y-2 text-sm text-white/70", centered && "justify-center")}>
+            <ul className={cn("mt-6 flex flex-wrap gap-x-5 gap-y-2 text-sm text-white/70 sm:mt-8 sm:gap-x-6", centered && "justify-center")}>
               {section.showRating && settings?.rating?.value && <li className="flex items-center gap-1.5"><Star className="h-4 w-4 fill-yellow-400 text-yellow-400" aria-hidden />{settings.rating.value} on Google{settings.rating.count ? ` (${settings.rating.count} reviews)` : ""}</li>}
               {(section.trustItems ?? []).map((item: string) => <li key={item} className="flex items-center gap-1.5"><Check className="h-4 w-4 text-primary" aria-hidden />{item}</li>)}
             </ul>
@@ -81,14 +81,14 @@ function FeatureGrid({ section }: { section: Section }) {
   return (
     <SectionShell settings={section.settings}>
       <SectionIntro section={section} />
-      <div className={cn("grid gap-6", columns)}>
+      <div className={cn("grid gap-4 sm:gap-6", columns)}>
         {(section.items ?? []).map((item: any, index: number) => (
           <Reveal key={item._key ?? index} enabled={section.settings?.animate !== false} delay={index * 0.05}>
-            <article className={cn("group h-full", section.style !== "plain" && "rounded-2xl border border-white/10 bg-white/[.035] p-7 transition hover:-translate-y-1 hover:border-primary/50")}>
-              {section.style === "numbered" ? <p className="mb-4 font-display text-4xl font-bold text-primary/70">{String(index + 1).padStart(2, "0")}</p> : item.icon && <div className="mb-5 w-fit rounded-full bg-white/5 p-3.5 text-primary transition group-hover:bg-primary/20"><Icon name={item.icon} className="h-7 w-7" /></div>}
+            <article className={cn("group h-full", section.style !== "plain" && "rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-primary/50 sm:p-7")}>
+              {section.style === "numbered" ? <p className="mb-4 font-display text-4xl font-bold text-primary/70">{String(index + 1).padStart(2, "0")}</p> : item.icon && <div className="mb-4 w-fit rounded-full bg-white/5 p-2.5 text-primary transition group-hover:bg-primary/20 sm:mb-5 sm:p-3.5"><Icon name={item.icon} className="h-6 w-6 sm:h-7 sm:w-7" /></div>}
               {item.image && <CmsImage image={item.image} width={800} className="mb-5 aspect-[16/10] w-full rounded-xl object-cover" sizes="(min-width: 1024px) 33vw, 100vw" />}
-              {item.title && <h3 className="mb-3 font-display text-xl font-bold text-white">{item.title}</h3>}
-              {item.body && <p className="leading-relaxed text-muted-foreground">{item.body}</p>}
+              {item.title && <h3 className="mb-2 font-display text-lg font-bold text-white sm:mb-3 sm:text-xl">{item.title}</h3>}
+              {item.body && <p className="text-[15px] leading-relaxed text-muted-foreground sm:text-base">{item.body}</p>}
               {item.bullets?.length > 0 && <ul className="mt-4 space-y-1.5 text-sm text-white/75">{item.bullets.map((bullet: string) => <li key={bullet} className="flex gap-2"><Check className="mt-0.5 h-4 w-4 shrink-0 text-primary" aria-hidden />{bullet}</li>)}</ul>}
               {item.link && <div className="mt-5"><CmsLink link={{ ...item.link, style: item.link.style || "link" }} /></div>}
             </article>
@@ -100,15 +100,18 @@ function FeatureGrid({ section }: { section: Section }) {
   );
 }
 
-function ServiceCards({ list, columns = 3 }: { list: any[]; columns?: number }) {
+// phoneLimit: when the section links to the full list, phones show only the first few cards.
+function ServiceCards({ list, columns = 3, phoneLimit }: { list: any[]; columns?: number; phoneLimit?: number }) {
   return (
-    <div className={cn("grid gap-6", gridCols[columns] ?? gridCols[3])}>
-      {list.map((service) => (
-        <Link key={service._id} href={pathForDoc(service)} className="group flex h-full flex-col rounded-2xl border border-white/10 bg-white/[.035] p-7 transition hover:-translate-y-1 hover:border-primary/50">
-          {service.icon && <div className="mb-5 w-fit rounded-full bg-white/5 p-3.5 text-primary"><Icon name={service.icon} className="h-7 w-7" /></div>}
-          <h3 className="font-display text-xl font-bold text-white">{service.shortTitle || service.title}</h3>
-          {service.summary && <p className="mt-3 flex-1 leading-relaxed text-muted-foreground">{service.summary}</p>}
-          <p className="mt-5 flex items-center justify-between text-sm">
+    <div className={cn("grid gap-3 sm:gap-6", gridCols[columns] ?? gridCols[3])}>
+      {list.map((service, index) => (
+        <Link key={service._id} href={pathForDoc(service)} className={cn("group h-full flex-col rounded-2xl border border-white/10 bg-white/[.035] p-5 transition hover:-translate-y-1 hover:border-primary/50 sm:p-7", phoneLimit && index >= phoneLimit ? "hidden sm:flex" : "flex")}>
+          <div className="flex items-center gap-3 sm:block">
+            {service.icon && <div className="w-fit shrink-0 rounded-full bg-white/5 p-2.5 text-primary sm:mb-5 sm:p-3.5"><Icon name={service.icon} className="h-5 w-5 sm:h-7 sm:w-7" /></div>}
+            <h3 className="font-display text-lg font-bold text-white sm:text-xl">{service.shortTitle || service.title}</h3>
+          </div>
+          {service.summary && <p className="mt-2 line-clamp-2 flex-1 text-[15px] leading-relaxed text-muted-foreground sm:mt-3 sm:line-clamp-none sm:text-base">{service.summary}</p>}
+          <p className="mt-3 flex items-center justify-between text-sm sm:mt-5">
             <span />
             <span className="inline-flex items-center gap-1 font-semibold text-primary">Learn more <ArrowRight className="h-4 w-4 transition group-hover:translate-x-1" aria-hidden /></span>
           </p>
@@ -120,7 +123,7 @@ function ServiceCards({ list, columns = 3 }: { list: any[]; columns?: number }) 
 
 export function ProjectCards({ list }: { list: any[] }) {
   return (
-    <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
       {list.map((project) => (
         <Link key={project._id} href={pathForDoc(project)} className="group overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] transition hover:border-primary/50">
           {project.mainImage ? <CmsImage image={project.mainImage} width={900} height={560} className="aspect-[16/10] w-full object-cover transition duration-500 group-hover:scale-[1.03]" /> : <div className="aspect-[40/21] bg-gradient-to-br from-primary/30 to-cyan-400/10" />}
@@ -138,12 +141,12 @@ export function ProjectCards({ list }: { list: any[] }) {
 
 export function PostCards({ list }: { list: any[] }) {
   return (
-    <div className="grid gap-7 md:grid-cols-2 lg:grid-cols-3">
+    <div className="grid gap-5 sm:gap-7 md:grid-cols-2 lg:grid-cols-3">
       {list.map((post) => (
         <article key={post._id} className="overflow-hidden rounded-2xl border border-white/10 bg-white/[.03] transition hover:border-primary/40">
           <Link href={pathForDoc({ _type: "post", slug: post.slug })} className="block h-full">
             {post.coverImage ? <CmsImage image={post.coverImage} width={800} height={420} className="aspect-[40/21] w-full object-cover" /> : <div className="aspect-[40/21] bg-gradient-to-br from-primary/40 to-cyan-400/10" />}
-            <div className="p-6">
+            <div className="p-5 sm:p-6">
               <div className="mb-3 flex flex-wrap gap-2">{(post.categories ?? []).slice(0, 2).map((category: any) => <span key={category.slug} className="rounded-full bg-primary/10 px-3 py-1 text-xs text-primary">{category.title}</span>)}</div>
               <h3 className="font-display text-xl font-semibold leading-snug text-white">{post.title}</h3>
               {post.excerpt && <p className="mt-3 line-clamp-3 leading-relaxed text-muted-foreground">{post.excerpt}</p>}
@@ -311,7 +314,7 @@ function renderSection(section: Section, index: number, context: { firstHeroKey?
         </SectionShell>
       );
     case "servicesSection":
-      return <SectionShell settings={section.settings}><SectionIntro section={section} /><ServiceCards list={section.serviceList ?? []} columns={section.columns} />{section.link && <div className="mt-10"><CmsLink link={section.link} /></div>}</SectionShell>;
+      return <SectionShell settings={section.settings}><SectionIntro section={section} /><ServiceCards list={section.serviceList ?? []} columns={section.columns} phoneLimit={section.link ? 6 : undefined} />{section.link && <div className="mt-8 sm:mt-10"><CmsLink link={section.link} /></div>}</SectionShell>;
     case "projectsSection":
       if (!(section.projectList ?? []).length) return null; // no empty "Recent projects" block
       return <SectionShell settings={section.settings}><SectionIntro section={section} /><ProjectCards list={(section.projectList ?? []).slice(0, section.limit ?? 6)} />{section.link && <div className="mt-10"><CmsLink link={section.link} /></div>}</SectionShell>;
@@ -363,11 +366,11 @@ function renderSection(section: Section, index: number, context: { firstHeroKey?
     case "ctaSection":
       return (
         <SectionShell settings={section.settings}>
-          <div className={cn("relative overflow-hidden text-center", section.style === "minimal" ? "" : "rounded-3xl px-7 py-16 md:px-16", section.style === "card" ? "border border-white/10 bg-white/[.04]" : section.style !== "minimal" && "bg-gradient-to-br from-primary/30 via-primary/10 to-transparent")}>
+          <div className={cn("relative overflow-hidden text-center", section.style === "minimal" ? "" : "rounded-3xl px-5 py-12 sm:px-7 sm:py-16 md:px-16", section.style === "card" ? "border border-white/10 bg-white/[.04]" : section.style !== "minimal" && "bg-gradient-to-br from-primary/30 via-primary/10 to-transparent")}>
             {section.image && <CmsImage image={section.image} width={1600} className="absolute inset-0 h-full w-full object-cover opacity-20" />}
             <div className="relative">
               {section.eyebrow && <p className="mb-3 text-sm uppercase tracking-widest text-primary">{section.eyebrow}</p>}
-              <h2 className="font-display text-4xl font-bold text-white md:text-6xl">{section.heading}</h2>
+              <h2 className="font-display text-[2rem] font-bold leading-tight text-white sm:text-4xl md:text-6xl">{section.heading}</h2>
               {section.body && <p className="mx-auto mt-5 max-w-2xl text-lg text-white/75">{section.body}</p>}
               <Buttons buttons={section.buttons} className="mt-9 justify-center" />
             </div>
