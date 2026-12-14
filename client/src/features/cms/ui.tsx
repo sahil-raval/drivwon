@@ -97,30 +97,30 @@ const backgrounds: Record<string, string> = {
   primary: "bg-primary/10",
   gradient: "bg-gradient-to-b from-primary/15 via-transparent to-transparent",
 };
-const spacing: Record<string, string> = { none: "py-0", small: "py-10 md:py-12", normal: "py-16 md:py-24", large: "py-24 md:py-36" };
+const spacing: Record<string, string> = { none: "py-0", small: "py-8 md:py-12", normal: "py-12 md:py-24", large: "py-16 md:py-36" };
 const widths: Record<string, string> = { narrow: "max-w-3xl", normal: "max-w-6xl", wide: "max-w-7xl", full: "max-w-none" };
 
 export function SectionShell({ settings, children, className, defaultWidth = "normal", as: Tag = "section", label }: { settings?: any; children: ReactNode; className?: string; defaultWidth?: string; as?: "section" | "div"; label?: string }) {
   const hide = settings?.hideOn === "mobile" ? "hidden md:block" : settings?.hideOn === "desktop" ? "md:hidden" : "";
   return (
     <Tag id={settings?.anchorId || undefined} aria-label={label} className={cn("relative scroll-mt-24", backgrounds[settings?.background ?? "default"], spacing[settings?.spacing ?? "normal"], hide, className)}>
-      <div className={cn("mx-auto px-6", widths[settings?.width ?? defaultWidth], settings?.align === "center" && "text-center")}>{children}</div>
+      <div className={cn("mx-auto px-5 sm:px-6", widths[settings?.width ?? defaultWidth], settings?.align === "center" && "text-center")}>{children}</div>
     </Tag>
   );
 }
 
 export function Heading({ level = "h2", children, className }: { level?: string; children: ReactNode; className?: string }) {
   const Tag = (["h1", "h2", "h3"].includes(level) ? level : "h2") as "h1" | "h2" | "h3";
-  return <Tag className={cn("font-display font-bold tracking-tight text-white", Tag === "h1" ? "text-4xl md:text-6xl" : Tag === "h2" ? "text-3xl md:text-5xl" : "text-2xl md:text-3xl", className)}>{children}</Tag>;
+  return <Tag className={cn("font-display font-bold tracking-tight text-white", Tag === "h1" ? "text-[2rem] leading-[1.1] sm:text-4xl md:text-6xl" : Tag === "h2" ? "text-[1.75rem] leading-tight sm:text-3xl md:text-5xl" : "text-xl sm:text-2xl md:text-3xl", className)}>{children}</Tag>;
 }
 
 export function SectionIntro({ section, level, center }: { section: any; level?: string; center?: boolean }) {
   if (!section.eyebrow && !section.heading && !section.intro) return null;
   return (
-    <header className={cn("mb-10 md:mb-14", center || section.settings?.align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl")}>
+    <header className={cn("mb-8 md:mb-14", center || section.settings?.align === "center" ? "mx-auto max-w-3xl text-center" : "max-w-3xl")}>
       {section.eyebrow && <p className="mb-3 text-sm font-semibold uppercase tracking-[.18em] text-primary">{section.eyebrow}</p>}
       {section.heading && <Heading level={level ?? section.headingLevel}>{section.heading}</Heading>}
-      {section.intro && <p className="mt-4 text-lg leading-relaxed text-muted-foreground">{section.intro}</p>}
+      {section.intro && <p className="mt-3 text-base leading-relaxed text-muted-foreground sm:mt-4 sm:text-lg">{section.intro}</p>}
     </header>
   );
 }
@@ -129,11 +129,11 @@ export function Breadcrumbs({ items }: { items: Array<{ name: string; href?: str
   if (items.length < 2) return null;
   return (
     <nav aria-label="Breadcrumb" className="mb-6 text-sm text-muted-foreground">
-      <ol className="flex flex-wrap items-center gap-2">
+      <ol className="flex items-center gap-2 overflow-hidden whitespace-nowrap md:flex-wrap md:whitespace-normal">
         {items.map((item, index) => (
-          <li key={`${item.name}-${index}`} className="flex items-center gap-2">
+          <li key={`${item.name}-${index}`} className={cn("flex items-center gap-2", index === items.length - 1 ? "min-w-0" : "shrink-0")}>
             {index > 0 && <span aria-hidden>/</span>}
-            {item.href && index < items.length - 1 ? <Link href={item.href} className="hover:text-primary">{item.name}</Link> : <span aria-current="page" className="text-white/80">{item.name}</span>}
+            {item.href && index < items.length - 1 ? <Link href={item.href} className="hover:text-primary">{item.name}</Link> : <span aria-current="page" className="truncate text-white/80">{item.name}</span>}
           </li>
         ))}
       </ol>
