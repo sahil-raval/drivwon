@@ -387,7 +387,11 @@ function renderSection(section: Section, index: number, context: { firstHeroKey?
           <SectionIntro section={section} />
           <ul className="flex flex-wrap gap-3">
             {(section.locationList ?? []).map((location: any) => <li key={location._id}><Link href={pathForDoc(location)} className="inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/[.03] px-5 py-2.5 text-white transition hover:border-primary hover:text-primary"><MapPin className="h-4 w-4" aria-hidden />{location.name || location.title}</Link></li>)}
-            {(section.extraAreas ?? []).map((area: string) => <li key={area} className="inline-flex items-center gap-2 rounded-full border border-white/5 px-5 py-2.5 text-muted-foreground"><MapPin className="h-4 w-4" aria-hidden />{area}</li>)}
+            {(section.extraAreas ?? []).filter((area: string) => {
+              // Skip text-only areas already shown as a linked location page (e.g. "Lara" and "Web design & SEO in Lara").
+              const name = area.trim().toLowerCase();
+              return !(section.locationList ?? []).some((location: any) => [location.name, location.title].some((label?: string) => label && label.toLowerCase().split(/[^a-z]+/).join(" ").includes(name)));
+            }).map((area: string) => <li key={area} className="inline-flex items-center gap-2 rounded-full border border-white/5 px-5 py-2.5 text-muted-foreground"><MapPin className="h-4 w-4" aria-hidden />{area}</li>)}
           </ul>
         </SectionShell>
       );

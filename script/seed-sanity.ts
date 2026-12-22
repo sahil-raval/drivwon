@@ -10,6 +10,7 @@
  */
 import { addGrowthContent } from "./growth-content";
 import { aiAutomationFaqs } from "./content/ai-automation-faqs";
+import { addAiCompanyPage } from "./ai-company-page";
 import "../server/env";
 import { createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -631,6 +632,7 @@ function buildDocs(images: Record<keyof typeof imageFiles, string>): Doc[] {
   });
 
   addGrowthContent({ add, page, post, sec, feature, step, qa, ref, refOne, entity, seo, L, PHONE, GEELONG, pt });
+  addAiCompanyPage({ add, page, sec, feature, step, ref, refOne, entity, L, PHONE, GEELONG, pt });
 
   return docs;
 }
