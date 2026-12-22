@@ -22,6 +22,7 @@
     "test:vercel": "node script/test-vercel.mjs",
     "test": "npm run check && npm run test:vercel && npm run test:seo",
     "sanity:publish": "tsx script/publish-seed.ts",
+    "sanity:faqs:ai": "tsx script/update-ai-automation-faqs.ts",
     "sanity:cleanup-services": "tsx script/cleanup-legacy-services.ts"
   },
   "dependencies": {

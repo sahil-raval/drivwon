@@ -9,6 +9,7 @@
  * Everything marked [CHECK] in Studio must be confirmed by a human before publishing.
  */
 import { addGrowthContent } from "./growth-content";
+import { aiAutomationFaqs } from "./content/ai-automation-faqs";
 import "../server/env";
 import { createReadStream, mkdirSync, writeFileSync } from "node:fs";
 import path from "node:path";
@@ -228,7 +229,7 @@ function buildDocs(images: Record<keyof typeof imageFiles, string>): Doc[] {
       facts: ["We map and fix the workflow first, then automate", "Built by an AI engineer with a Master of Applied AI (Deakin)", "Connects tools like Gmail, Outlook, Xero, MYOB, HubSpot, Google Sheets and your CRM", "Based in Geelong, so we can sit with your team in person"],
       features: [["Network", "Workflow mapping", "We sit with your team, map how each job really flows and find the bottlenecks, double handling and errors."], ["Workflow", "Process automation", "Data moves between your apps by itself: enquiries, quotes, invoices, job updates and reports."], ["Bot", "AI that reads and writes", "AI reads emails, PDFs and forms, pulls out the details and drafts replies or documents for review."], ["Database", "Integrations", "Xero, MYOB, HubSpot, Google Workspace, Microsoft 365, Shopify, ServiceM8 and custom systems connected properly."], ["BarChart3", "Dashboards", "Live reports pulled from your systems so you see what is happening without building spreadsheets."], ["Lock", "Safe by design", "Human approval where it matters, clear limits on what AI can do, and your data kept private."]],
       deliverables: ["Workflow audit and process map", "Automation plan with hours-saved estimate", "Build and testing with your real data", "Staff training and written handover", "Monitoring and support"],
-      faqs: [["How much does AI automation cost?", "It depends on the workflow. Many first projects are a small fixed price. We give you a written quote and an estimate of hours saved before you commit."], ["Is AI automation safe for customer data?", "Yes, when built carefully. We keep a human in the loop for important actions, limit what the AI can access and use providers with strong privacy terms."], ["Do I need technical staff?", "No. We build, test and hand over simple controls your team can use."], ["Which tools do you use?", "We use the right tool for the job (n8n, Make, Zapier, Power Automate or custom code with OpenAI, Anthropic Claude or Google Gemini models) and avoid lock-in."], ["Can you come to our office in Geelong?", "Yes. We are based in Geelong and happy to map your workflow on site."]],
+      faqs: aiAutomationFaqs,
       about: [entity("Business process automation", "Thing", ["https://en.wikipedia.org/wiki/Business_process_automation"]), entity("Workflow management system", "Thing", ["https://en.wikipedia.org/wiki/Workflow_management_system"]), GEELONG],
     },
     {
