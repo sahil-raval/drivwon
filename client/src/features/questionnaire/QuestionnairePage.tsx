@@ -1,8 +1,11 @@
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useRoute } from "wouter";
 import emailjs from "@emailjs/browser";
-import { Check, CheckCircle2, Loader2, Lock, Send, Star } from "lucide-react";
-import Navbar from "@/components/layout/Navbar";
+import { Check, CheckCircle2, Loader2, Lock, Moon, Send, Star, Sun } from "lucide-react";
+import { Link } from "wouter";
+import { useSiteSettings } from "@/features/cms/useSiteSettings";
+import { imageUrl } from "@/features/cms/client";
+import logoFallback from "@/assets/logo.png";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import { Select, SelectContent, SelectItem, SelectTrigger, SelectValue } from "@/components/ui/select";
@@ -157,9 +160,9 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
   if (status === "sent") {
     return (
       <Shell>
-        <div className="rounded-3xl border border-white/10 bg-white/[.03] p-8 text-center md:p-12">
+        <div className="rounded-3xl border border-[var(--q-line)] bg-[var(--q-surface)] p-8 text-center md:p-12">
           <CheckCircle2 className="mx-auto h-14 w-14 text-primary" aria-hidden />
-          <h1 className="mt-6 text-balance font-display text-3xl font-bold text-white md:text-4xl">Thank you{contact.name ? `, ${contact.name.split(" ")[0]}` : ""}</h1>
+          <h1 className="mt-6 text-balance font-display text-3xl font-bold text-foreground md:text-4xl">Thank you{contact.name ? `, ${contact.name.split(" ")[0]}` : ""}</h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">Your answers have been sent to Drivwon. We will use them to prepare for our meeting and your 90-day growth plan.</p>
           <p className="mt-8 text-sm text-muted-foreground">{questionnaire.signOff} · <a className="text-primary hover:underline" href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a></p>
         </div>
@@ -173,15 +176,15 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
     <Shell>
       <header>
         <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.12em] text-primary"><Lock className="h-3.5 w-3.5" aria-hidden />Private questionnaire</p>
-        <h1 className="mt-5 text-balance font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-white sm:text-5xl">{questionnaire.title}</h1>
+        <h1 className="mt-5 text-balance font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">{questionnaire.title}</h1>
         <p className="mt-3 text-sm font-medium text-muted-foreground">{questionnaire.preparedFor}</p>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
           {questionnaire.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
         </div>
         {questionnaire.shortOnTime && (
           <div className="mt-6 flex flex-col gap-4 rounded-2xl border border-primary/25 bg-primary/[.07] p-5 sm:flex-row sm:items-center sm:justify-between">
-            <p className="flex items-start gap-2.5 font-medium text-white"><Star className="mt-0.5 h-5 w-5 flex-shrink-0 fill-primary text-primary" aria-hidden />{questionnaire.shortOnTime}</p>
-            <button type="button" onClick={() => setKeyOnly((value) => !value)} aria-pressed={keyOnly} className={cn("inline-flex flex-shrink-0 items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition", keyOnly ? "border-primary bg-primary text-white" : "border-white/15 text-white hover:border-primary hover:text-primary")}>
+            <p className="flex items-start gap-2.5 font-medium text-foreground"><Star className="mt-0.5 h-5 w-5 flex-shrink-0 fill-primary text-primary" aria-hidden />{questionnaire.shortOnTime}</p>
+            <button type="button" onClick={() => setKeyOnly((value) => !value)} aria-pressed={keyOnly} className={cn("inline-flex flex-shrink-0 items-center justify-center rounded-full border px-4 py-2 text-sm font-semibold transition", keyOnly ? "border-primary bg-primary text-white" : "border-[var(--q-line-strong)] text-foreground hover:border-primary hover:text-primary")}>
               {keyOnly ? "Show all questions" : "Show only ★ questions"}
             </button>
           </div>
@@ -189,12 +192,12 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
       </header>
 
       {questionnaire.vision && !keyOnly && (
-        <section className="mt-10 rounded-3xl border border-white/10 bg-gradient-to-br from-primary/[.12] to-transparent p-6 md:p-8" aria-labelledby="q-vision">
-          <h2 id="q-vision" className="font-display text-2xl font-bold text-white md:text-3xl">{questionnaire.vision.heading}</h2>
+        <section className="mt-10 rounded-3xl border border-[var(--q-line)] bg-gradient-to-br from-primary/[.12] to-transparent p-6 md:p-8" aria-labelledby="q-vision">
+          <h2 id="q-vision" className="font-display text-2xl font-bold text-foreground md:text-3xl">{questionnaire.vision.heading}</h2>
           <p className="mt-4 leading-relaxed text-muted-foreground">{questionnaire.vision.body}</p>
           <ul className="mt-5 space-y-3">
             {questionnaire.vision.points.map(([label, text]) => (
-              <li key={label} className="flex gap-3 leading-relaxed text-muted-foreground"><Check className="mt-1 h-4 w-4 flex-shrink-0 text-primary" aria-hidden /><span><strong className="font-semibold text-white">{label}:</strong> {text}</span></li>
+              <li key={label} className="flex gap-3 leading-relaxed text-muted-foreground"><Check className="mt-1 h-4 w-4 flex-shrink-0 text-primary" aria-hidden /><span><strong className="font-semibold text-foreground">{label}:</strong> {text}</span></li>
             ))}
           </ul>
           {questionnaire.vision.footnote && <p className="mt-5 text-sm italic text-muted-foreground">{questionnaire.vision.footnote}</p>}
@@ -203,7 +206,7 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
 
       <form onSubmit={submit} noValidate autoComplete="off" className="mt-10 space-y-8">
         <section className={card} aria-labelledby="q-details">
-          <h2 id="q-details" className="font-display text-xl font-bold text-white md:text-2xl">Your details</h2>
+          <h2 id="q-details" className="font-display text-xl font-bold text-foreground md:text-2xl">Your details</h2>
           <div className="mt-5 grid gap-4 sm:grid-cols-2">
             <TextInput id="q-name" label="Name" value={contact.name} onChange={(name) => setContact({ ...contact, name })} autoComplete="name" />
             <TextInput id="q-company" label="Company" value={contact.company} onChange={(company) => setContact({ ...contact, company })} autoComplete="organization" />
@@ -219,9 +222,9 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
           return (
             <section key={section.title} className={card} aria-labelledby={`q-section-${sectionIndex}`}>
               <p className="text-xs font-semibold uppercase tracking-[.16em] text-primary">Section {sectionIndex + 1} of {questionnaire.sections.length}</p>
-              <h2 id={`q-section-${sectionIndex}`} className="mt-2 font-display text-2xl font-bold text-white md:text-3xl">{section.title}</h2>
+              <h2 id={`q-section-${sectionIndex}`} className="mt-2 font-display text-2xl font-bold text-foreground md:text-3xl">{section.title}</h2>
               {section.note && !keyOnly && (
-                <p className="mt-4 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-muted-foreground md:text-base"><span className="font-semibold text-white">{section.noteLabel}:</span> {section.note}</p>
+                <p className="mt-4 border-l-2 border-primary/60 pl-4 text-sm leading-relaxed text-muted-foreground md:text-base"><span className="font-semibold text-foreground">{section.noteLabel}:</span> {section.note}</p>
               )}
               <div className="mt-6 space-y-8">
                 {visible.map((question) => (
@@ -233,7 +236,7 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
         })}
 
         <section className={card} aria-labelledby="q-next">
-          <h2 id="q-next" className="font-display text-2xl font-bold text-white md:text-3xl">What you will get from Drivwon</h2>
+          <h2 id="q-next" className="font-display text-2xl font-bold text-foreground md:text-3xl">What you will get from Drivwon</h2>
           <ol className="mt-5 space-y-3">
             {questionnaire.whatYouGet.map((item, index) => (
               <li key={item} className="flex gap-3 leading-relaxed text-muted-foreground"><span className="flex h-6 w-6 flex-shrink-0 items-center justify-center rounded-full bg-primary/15 text-xs font-bold text-primary">{index + 1}</span><span>{item}</span></li>
@@ -243,11 +246,11 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
           <p className="mt-2 text-sm text-muted-foreground">{questionnaire.signOff} · <a className="text-primary hover:underline" href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a></p>
         </section>
 
-        <div className="sticky bottom-0 z-30 -mx-6 border-t border-white/10 bg-background/95 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur md:static md:mx-0 md:rounded-3xl md:border md:bg-white/[.03] md:p-6">
-          {error && <p role="alert" className="mb-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-200">{error}</p>}
+        <div className="sticky bottom-0 z-30 -mx-6 border-t border-[var(--q-line)] bg-[var(--q-page)]/95 px-6 pb-[max(1rem,env(safe-area-inset-bottom))] pt-4 backdrop-blur md:static md:mx-0 md:rounded-3xl md:border md:bg-[var(--q-surface)] md:p-6">
+          {error && <p role="alert" className="mb-3 rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-500">{error}</p>}
           <div className="flex items-center justify-between gap-4">
             <div className="min-w-0 text-sm">
-              <p className="font-semibold text-white">{answeredCount} of {allQuestions.length} answered</p>
+              <p className="font-semibold text-foreground">{answeredCount} of {allQuestions.length} answered</p>
               <p className="text-muted-foreground">★ {keyAnswered} of {keyQuestions.length} · saved on this device</p>
             </div>
             <button type="submit" disabled={status === "sending"} className="inline-flex flex-shrink-0 items-center gap-2 rounded-full bg-primary px-5 py-3 font-semibold text-white shadow-lg shadow-primary/25 transition hover:bg-primary/90 disabled:opacity-60 md:px-7">
@@ -262,14 +265,52 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
   );
 }
 
-const card = "rounded-3xl border border-white/10 bg-white/[.03] p-6 md:p-8";
+const card = "rounded-3xl border border-[var(--q-line)] bg-[var(--q-surface)] p-6 shadow-[var(--q-shadow)] md:p-8";
+
+type Mode = "day" | "night";
+const MODE_KEY = "drivwon-questionnaire-mode";
+
+/** Day mode is the default. ?mode=night or ?mode=day in the link wins; the last choice is remembered. */
+function useMode(): [Mode, (mode: Mode) => void] {
+  const [mode, setMode] = useState<Mode>(() => {
+    try {
+      const fromLink = new URLSearchParams(window.location.search).get("mode");
+      if (fromLink === "night" || fromLink === "day") return fromLink;
+      const saved = window.localStorage.getItem(MODE_KEY);
+      if (saved === "night" || saved === "day") return saved;
+    } catch { /* ignore */ }
+    return "day";
+  });
+  useEffect(() => {
+    const root = document.documentElement;
+    root.classList.toggle("q-day", mode === "day");
+    const meta = document.querySelector('meta[name="theme-color"]');
+    const previous = meta?.getAttribute("content");
+    meta?.setAttribute("content", mode === "day" ? "#f6f6f9" : "#09090b");
+    try { window.localStorage.setItem(MODE_KEY, mode); } catch { /* ignore */ }
+    return () => { root.classList.remove("q-day"); if (meta && previous) meta.setAttribute("content", previous); };
+  }, [mode]);
+  return [mode, setMode];
+}
 
 function Shell({ children }: { children: React.ReactNode }) {
+  const [mode, setMode] = useMode();
+  const settings = useSiteSettings();
+  const logo = imageUrl(settings?.logo, 360) || logoFallback;
+  const day = mode === "day";
   return (
-    <div className="min-h-screen bg-background text-foreground">
-      <Navbar />
-      <main className="mx-auto max-w-3xl px-6 pb-16 pt-28 md:pb-24 md:pt-36">{children}</main>
-      <footer className="border-t border-white/10 py-8 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Drivwon · Geelong, Victoria</footer>
+    <div className="q-page min-h-screen bg-[var(--q-page)] text-foreground transition-colors">
+      <header className="sticky top-0 z-40 border-b border-[var(--q-line)] bg-[var(--q-page)]/90 backdrop-blur-md">
+        <div className="mx-auto flex h-16 max-w-3xl items-center justify-between px-6 md:h-20">
+          <Link href="/" aria-label="Drivwon home"><img src={logo} alt={settings?.logo?.alt || "Drivwon"} width={140} height={32} className={cn("h-7 w-auto md:h-8", day && "brightness-0")} /></Link>
+          <button type="button" onClick={() => setMode(day ? "night" : "day")} aria-label={day ? "Switch to night mode" : "Switch to day mode"} className="inline-flex items-center gap-2 rounded-full border border-[var(--q-line-strong)] bg-[var(--q-surface)] px-4 py-2 text-sm font-semibold text-foreground transition hover:border-primary hover:text-primary">
+            {day ? <Moon className="h-4 w-4" aria-hidden /> : <Sun className="h-4 w-4" aria-hidden />}
+            {day ? "Night mode" : "Day mode"}
+          </button>
+        </div>
+      </header>
+      <main className="mx-auto max-w-3xl px-6 pb-16 pt-10 md:pb-24 md:pt-16">{children}</main>
+      <footer className="border-t border-[var(--q-line)] py-8 text-center text-sm text-muted-foreground">© {new Date().getFullYear()} Drivwon · Geelong, Victoria</footer>
     </div>
   );
 }
@@ -277,8 +318,8 @@ function Shell({ children }: { children: React.ReactNode }) {
 function TextInput({ id, label, value, onChange, required, type = "text", autoComplete }: { id: string; label: string; value: string; onChange: (value: string) => void; required?: boolean; type?: string; autoComplete?: string }) {
   return (
     <label htmlFor={id} className="block">
-      <span className="mb-2 block text-sm font-medium text-white">{label}{required && <span className="text-primary"> *</span>}</span>
-      <Input id={id} type={type} value={value} required={required} autoComplete={autoComplete} onChange={(event) => onChange(event.target.value)} className="h-12 rounded-xl border-white/10 bg-white/5 text-base" />
+      <span className="mb-2 block text-sm font-medium text-foreground">{label}{required && <span className="text-primary"> *</span>}</span>
+      <Input id={id} type={type} value={value} required={required} autoComplete={autoComplete} onChange={(event) => onChange(event.target.value)} className="h-12 rounded-xl border-[var(--q-line)] bg-[var(--q-field)] text-base" />
     </label>
   );
 }
@@ -288,8 +329,8 @@ function QuestionBlock({ number, question, answers, setAnswer }: { number: numbe
   const labelId = `${question.id}-label`;
   return (
     <div role="group" aria-labelledby={labelId}>
-      <p id={labelId} className="flex gap-3 text-base font-semibold leading-snug text-white md:text-lg">
-        <span className={cn("mt-0.5 flex h-7 min-w-[2.25rem] flex-shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold transition", done ? "bg-primary text-white" : "bg-white/10 text-white/80")}>Q{number}</span>
+      <p id={labelId} className="flex gap-3 text-base font-semibold leading-snug text-foreground md:text-lg">
+        <span className={cn("mt-0.5 flex h-7 min-w-[2.25rem] flex-shrink-0 items-center justify-center rounded-full px-2 text-xs font-bold transition", done ? "bg-primary text-white" : "bg-foreground/10 text-foreground/70")}>Q{number}</span>
         <span>{question.key && <Star className="mr-1.5 inline h-4 w-4 -translate-y-0.5 fill-primary text-primary" aria-label="Key question" />}{question.label}</span>
       </p>
       <div className="mt-4 space-y-4 md:pl-12">
@@ -311,7 +352,7 @@ function SelectField({ field, value, onChange }: { field: Extract<QuestionField,
     <div>
       {field.label && <label htmlFor={field.id} className="mb-2 block text-sm font-medium text-muted-foreground">{field.label}</label>}
       <Select value={value || undefined} onValueChange={(next) => { if (next) onChange(next); }}>
-        <SelectTrigger id={field.id} className="h-12 rounded-xl border-white/10 bg-white/5 text-base text-white data-[placeholder]:text-muted-foreground"><SelectValue placeholder="Choose one" /></SelectTrigger>
+        <SelectTrigger id={field.id} className="h-12 rounded-xl border-[var(--q-line)] bg-[var(--q-field)] text-base text-foreground data-[placeholder]:text-muted-foreground"><SelectValue placeholder="Choose one" /></SelectTrigger>
         <SelectContent>{field.options.map((option) => <SelectItem key={option} value={option}>{option}</SelectItem>)}</SelectContent>
       </Select>
       {value && <button type="button" onClick={() => onChange("")} className="mt-1.5 text-xs text-muted-foreground hover:text-primary">Clear</button>}
@@ -330,9 +371,9 @@ function FieldInput({ field, answers, setAnswer }: { field: QuestionField; answe
           {field.options.map((option) => {
             const checked = selected.includes(option);
             return (
-              <label key={option} className={cn("inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition focus-within:ring-2 focus-within:ring-primary", checked ? "border-primary bg-primary/15 text-white" : "border-white/10 bg-white/[.03] text-muted-foreground hover:border-white/25 hover:text-white")}>
+              <label key={option} className={cn("inline-flex cursor-pointer select-none items-center gap-2 rounded-full border px-4 py-2.5 text-sm transition focus-within:ring-2 focus-within:ring-primary", checked ? "border-primary bg-primary/15 text-foreground" : "border-[var(--q-line)] bg-[var(--q-surface)] text-muted-foreground hover:border-foreground/25 hover:text-foreground")}>
                 <input type="checkbox" className="sr-only" checked={checked} onChange={() => toggle(option)} />
-                <span className={cn("flex h-4 w-4 items-center justify-center rounded border", checked ? "border-primary bg-primary" : "border-white/30")} aria-hidden>{checked && <Check className="h-3 w-3 text-white" />}</span>
+                <span className={cn("flex h-4 w-4 items-center justify-center rounded border", checked ? "border-primary bg-primary" : "border-[var(--q-line-strong)]")} aria-hidden>{checked && <Check className="h-3 w-3 text-white" />}</span>
                 {option}
               </label>
             );
@@ -343,13 +384,13 @@ function FieldInput({ field, answers, setAnswer }: { field: QuestionField; answe
   }
   const value = (answers[field.id] as string) ?? "";
   if (field.type === "text") {
-    return <Input aria-label={field.label ?? "Answer"} placeholder={field.placeholder ?? "Your answer"} value={value} maxLength={MAX_ANSWER} onChange={(event) => setAnswer(field.id, event.target.value)} className="h-12 rounded-xl border-white/10 bg-white/5 text-base" />;
+    return <Input aria-label={field.label ?? "Answer"} placeholder={field.placeholder ?? "Your answer"} value={value} maxLength={MAX_ANSWER} onChange={(event) => setAnswer(field.id, event.target.value)} className="h-12 rounded-xl border-[var(--q-line)] bg-[var(--q-field)] text-base" />;
   }
   if (field.type === "textarea") {
     return (
       <div>
         {field.label && <label htmlFor={`${field.id}-text`} className="mb-2 block text-sm font-medium text-muted-foreground">{field.label}</label>}
-        <Textarea id={`${field.id}-text`} aria-label={field.label ?? field.placeholder ?? "Your answer"} rows={field.rows ?? 4} placeholder={field.placeholder ?? "Your answer"} value={value} maxLength={MAX_ANSWER} onChange={(event) => setAnswer(field.id, event.target.value)} className="min-h-0 resize-y rounded-xl border-white/10 bg-white/5 text-base leading-relaxed" />
+        <Textarea id={`${field.id}-text`} aria-label={field.label ?? field.placeholder ?? "Your answer"} rows={field.rows ?? 4} placeholder={field.placeholder ?? "Your answer"} value={value} maxLength={MAX_ANSWER} onChange={(event) => setAnswer(field.id, event.target.value)} className="min-h-0 resize-y rounded-xl border-[var(--q-line)] bg-[var(--q-field)] text-base leading-relaxed" />
       </div>
     );
   }

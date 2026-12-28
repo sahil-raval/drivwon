@@ -78,3 +78,46 @@
 .ssr-shell a { color: hsl(263 90% 78%); }
 .ssr-shell ul, .ssr-shell ol { padding-left: 1.25rem; }
 [data-hide-chat] .drivwon-chat { display: none; }
+
+/* Private questionnaire pages (/q/...): night mode = site look, day mode = light version of the same brand. */
+.q-page {
+  --q-page: hsl(240 10% 3.9%);
+  --q-surface: rgb(255 255 255 / 0.03);
+  --q-field: rgb(255 255 255 / 0.05);
+  --q-line: rgb(255 255 255 / 0.1);
+  --q-line-strong: rgb(255 255 255 / 0.15);
+  --q-shadow: none;
+}
+html.q-day {
+  color-scheme: light;
+  --background: 0 0% 100%;
+  --foreground: 240 10% 8%;
+  --card: 0 0% 100%;
+  --card-foreground: 240 10% 8%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 240 10% 8%;
+  --muted: 240 5% 94%;
+  --muted-foreground: 240 4% 38%;
+  --accent: 263 70% 96%;
+  --accent-foreground: 263 60% 30%;
+  --secondary: 240 5% 94%;
+  --secondary-foreground: 240 10% 8%;
+  --border: 240 6% 88%;
+  --input: 240 6% 88%;
+  --ring: 263 70% 50%;
+}
+html.q-day body { background: #f6f6f9; }
+html.q-day .q-page {
+  --q-page: #f6f6f9;
+  --q-surface: #ffffff;
+  --q-field: #fafafc;
+  --q-line: rgb(20 20 40 / 0.1);
+  --q-line-strong: rgb(20 20 40 / 0.18);
+  --q-shadow: 0 1px 2px rgb(20 20 40 / 0.04), 0 8px 24px -12px rgb(20 20 40 / 0.12);
+}
+/* Day mode: the site lightens violet text for dark backgrounds; on white it needs the deeper brand violet (contrast ~7:1). */
+html.q-day .text-primary,
+html.q-day .hover\:text-primary:hover,
+html.q-day .group:hover .group-hover\:text-primary {
+  color: hsl(263 70% 42%);
+}
