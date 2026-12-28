@@ -129,5 +129,5 @@ export const eecQuestionnaire: Questionnaire = {
     "Always: a straight answer. If something is not worth your money, we will tell you.",
   ],
   privacy: "Your answers stay private and are only used to prepare your plan.",
-  signOff: "Sahil Raval, Drivwon",
+  signOff: "Drivwon",
 };
