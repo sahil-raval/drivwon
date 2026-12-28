@@ -141,7 +141,7 @@ export async function handleLead(raw: unknown, ip: string): Promise<LeadResult> 
     tasks.push(fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { "Content-Type": "application/json", Authorization: `Bearer ${process.env.RESEND_API_KEY}` },
-      body: JSON.stringify({ from: process.env.LEAD_FROM_EMAIL || "Drivwon website <leads@drivwon.com>", to: process.env.LEAD_NOTIFY_EMAIL.split(","), reply_to: email, subject: `New lead: ${doc.name || email || doc.phone} (${doc.formName})`, html: `<h2>New website lead</h2><table>${rows}</table>` }),
+      body: JSON.stringify({ from: process.env.LEAD_FROM_EMAIL || "Drivwon website <leads@drivwon.com>", to: process.env.LEAD_NOTIFY_EMAIL.split(","), reply_to: email, subject: input.leadType === "questionnaire" ? `Questionnaire answers: ${doc.name || email} (${doc.formName})` : `New lead: ${doc.name || email || doc.phone} (${doc.formName})`, html: `<h2>${input.leadType === "questionnaire" ? "Questionnaire answers" : "New website lead"}</h2><table>${rows}</table>` }),
       signal: AbortSignal.timeout(5000),
     }).catch((error) => console.error("[leads] Email failed", error)));
   }

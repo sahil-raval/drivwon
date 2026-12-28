@@ -80,5 +80,5 @@ export function matchRoute(rawPath: string): RouteMatch {
 /** Paths that must never be indexed or rendered from the CMS. */
 export function isPrivatePath(path: string) {
   const normalized = path.replace(/\/+$/, "") || "/";
-  return normalized === "/dashboard" || normalized === "/studio" || normalized === "/drivwon/der" || normalized.startsWith("/drivwon/der/") || normalized.startsWith("/api/");
+  return normalized === "/dashboard" || normalized === "/studio" || normalized === "/drivwon/der" || normalized.startsWith("/drivwon/der/") || normalized.startsWith("/q/") || normalized.startsWith("/api/");
 }

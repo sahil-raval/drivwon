@@ -20,6 +20,7 @@ const CategoryPage = lazy(() => import("@/features/blog/BlogIndex").then((module
 const AuthorPage = lazy(() => import("@/features/blog/BlogIndex").then((module) => ({ default: module.AuthorPage })));
 const BlogArticle = lazy(() => import("@/features/blog/BlogArticle"));
 const Workspace = lazy(() => import("@/features/admin/Workspace"));
+const QuestionnairePage = lazy(() => import("@/features/questionnaire/QuestionnairePage"));
 const Chatbot = lazy(() => import("@/features/chatbot/Chatbot"));
 // Toasts are only used by the fallback contact/quote pages, so load them on demand.
 const Toaster = lazy(() => import("@/components/ui/toaster").then((module) => ({ default: module.Toaster })));
@@ -63,10 +64,11 @@ function Router() {
           <Route path="/projects/:slug" component={CmsOnlyRoute} />
           <Route path="/studio" component={StudioPage} />
           <Route path="/drivwon/der" component={Workspace} />
+          <Route path="/q/:slug" component={QuestionnairePage} />
           <Route component={CmsOnlyRoute} />
         </Switch>
       </Suspense>
-      {!privatePaths.includes(location) && <Suspense fallback={null}><Chatbot /></Suspense>}
+      {!privatePaths.includes(location) && !location.startsWith("/q/") && <Suspense fallback={null}><Chatbot /></Suspense>}
     </PageTransition>
   );
 }
