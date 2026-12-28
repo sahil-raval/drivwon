@@ -24,7 +24,7 @@ const template = fs.readFileSync(`${repo}/dist/template.html`, "utf8");
 const routes = ["/", "/about", "/services", "/projects", "/contact", "/quotation", "/privacy-policy", "/blog", "/locations", "/thank-you",
   "/services/seo-geelong", "/services/web-design-geelong", "/services/ai-search-optimisation", "/services/google-ads-geelong", "/services/ai-agents-geelong", "/services/ai-consulting-geelong", "/services/ai-chatbot-geelong", "/services/ai-automation", "/blog/ai-automation-examples-geelong", "/services/website-maintenance-hosting-geelong", "/services/social-media-marketing-geelong", "/locations/web-design-seo-torquay-surf-coast", "/locations/web-design-seo-lara", "/industries", "/solar-installer-websites-seo", "/tradie-websites-seo-geelong", "/cleaning-business-websites-seo", "/logistics-transport-websites", "/b2b-wholesale-websites", "/blog/what-is-an-ai-agent", "/blog/check-if-chatgpt-recommends-your-business", "/locations/web-design-seo-north-geelong-corio",
   "/projects/varni-diamonds", "/blog/website-cost-geelong", "/blog/what-is-generative-engine-optimisation", "/blog/choose-web-designer-seo-agency-geelong", "/blog/seo-vs-google-ads-geelong", "/blog/category/seo", "/authors/drivwon-team",
-  "/free-seo-audit-geelong", "/does-not-exist", "/About", "/about/", "/drivwon/der", "/studio"];
+  "/free-seo-audit-geelong", "/ai-company-geelong", "/does-not-exist", "/About", "/about/", "/drivwon/der", "/studio"];
 let failures = 0;
 const fail = (msg: string) => { failures++; console.log("  ✗", msg); };
 for (const route of routes) {
