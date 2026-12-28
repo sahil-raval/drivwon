@@ -286,7 +286,7 @@ function useMode(): [Mode, (mode: Mode) => void] {
     root.classList.toggle("q-day", mode === "day");
     const meta = document.querySelector('meta[name="theme-color"]');
     const previous = meta?.getAttribute("content");
-    meta?.setAttribute("content", mode === "day" ? "#f6f6f9" : "#09090b");
+    meta?.setAttribute("content", mode === "day" ? "#ffffff" : "#09090b");
     try { window.localStorage.setItem(MODE_KEY, mode); } catch { /* ignore */ }
     return () => { root.classList.remove("q-day"); if (meta && previous) meta.setAttribute("content", previous); };
   }, [mode]);

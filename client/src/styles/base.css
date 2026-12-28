@@ -106,9 +106,9 @@ html.q-day {
   --input: 240 6% 88%;
   --ring: 263 70% 50%;
 }
-html.q-day body { background: #f6f6f9; }
+html.q-day body { background: #ffffff; }
 html.q-day .q-page {
-  --q-page: #f6f6f9;
+  --q-page: #ffffff;
   --q-surface: #ffffff;
   --q-field: #fafafc;
   --q-line: rgb(20 20 40 / 0.1);
