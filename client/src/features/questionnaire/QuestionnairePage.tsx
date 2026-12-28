@@ -175,8 +175,7 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
   return (
     <Shell>
       <header>
-        <p className="inline-flex items-center gap-2 rounded-full border border-primary/30 bg-primary/10 px-3.5 py-1.5 text-xs font-semibold uppercase tracking-[.12em] text-primary"><Lock className="h-3.5 w-3.5" aria-hidden />Private questionnaire</p>
-        <h1 className="mt-5 text-balance font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">{questionnaire.title}</h1>
+        <h1 className="text-balance font-display text-[2.15rem] font-bold leading-[1.08] tracking-tight text-foreground sm:text-5xl">{questionnaire.title}</h1>
         <p className="mt-3 text-sm font-medium text-muted-foreground">{questionnaire.preparedFor}</p>
         <div className="mt-6 space-y-4 text-base leading-relaxed text-muted-foreground md:text-lg">
           {questionnaire.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
