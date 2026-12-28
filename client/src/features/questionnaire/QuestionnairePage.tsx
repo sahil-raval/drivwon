@@ -164,7 +164,7 @@ function QuestionnaireForm({ questionnaire }: { questionnaire: Questionnaire }) 
           <CheckCircle2 className="mx-auto h-14 w-14 text-primary" aria-hidden />
           <h1 className="mt-6 text-balance font-display text-3xl font-bold text-foreground md:text-4xl">Thank you{contact.name ? `, ${contact.name.split(" ")[0]}` : ""}</h1>
           <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-muted-foreground md:text-lg">Your answers have been sent to Drivwon. We will use them to prepare for our meeting and your 90-day growth plan.</p>
-          <p className="mt-8 text-sm text-muted-foreground">{questionnaire.signOff} · <a className="text-primary hover:underline" href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a></p>
+          <p className="mt-8 text-sm text-muted-foreground">Drivwon · <a className="text-primary hover:underline" href={`mailto:${TO_EMAIL}`}>{TO_EMAIL}</a></p>
         </div>
       </Shell>
     );
