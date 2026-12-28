@@ -77,7 +77,7 @@ export async function renderPage(rawPath: string, template: string): Promise<Seo
   const settings = await loadSettings();
 
   if (isPrivatePath(path)) {
-    const head = buildHead({ doc: null, settings, path, fallback: { title: "Drivwon", noIndex: true } });
+    const head = buildHead({ doc: null, settings, path, fallback: { title: path.startsWith("/q/") ? "Private questionnaire | Drivwon" : "Drivwon", description: path.startsWith("/q/") ? "A short private questionnaire from Drivwon, Geelong." : undefined, noIndex: true } });
     return { status: 200, headers: { "Content-Type": "text/html; charset=utf-8", "Cache-Control": "no-store, private", "X-Robots-Tag": "noindex, nofollow, noarchive" }, body: injectIntoTemplate(template, headToHtml(head), "", settings) };
   }
 
